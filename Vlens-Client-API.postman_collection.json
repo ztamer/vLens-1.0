@@ -1,0 +1,3558 @@
+{
+	"info": {
+		"_postman_id": "0d44a64e-8896-4a8b-bdc0-a409255bb2df",
+		"name": "Vlens-Client-API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "27918406",
+		"_collection_link": "https://blueprint-13.postman.co/workspace/Vlens-Lab~b27091ed-6d1d-44f0-b7a7-f55bed5dd8dd/collection/27918406-0d44a64e-8896-4a8b-bdc0-a409255bb2df?action=share&source=collection_link&creator=27918406"
+	},
+	"item": [
+		{
+			"name": "api",
+			"item": [
+				{
+					"name": "DigitalIdentity",
+					"item": [
+						{
+							"name": "Register",
+							"item": [
+								{
+									"name": "00 - CheckExistenceOfEmailOrPhone",
+									"event": [
+										{
+											"listen": "prerequest",
+											"script": {
+												"exec": [
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										},
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"auth": {
+											"type": "noauth"
+										},
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "text/plain"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"phoneNumber\": \"{{di_userPhoneNumber}}\",\n  \"email\": \"{{di_userEmail}}\"\n}",
+											"options": {
+												"raw": {
+													"headerFamily": "json",
+													"language": "json"
+												}
+											}
+										},
+										"url": "{{baseUrl}}/api/DigitalIdentity/CheckExistenceOfEmailOrPhone"
+									},
+									"response": [
+										{
+											"name": "Success",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "text/plain"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"geoLocation\": \"<string>\",\n  \"imei\": \"<string>\",\n  \"phoneNumber\": \"<string>\",\n  \"password\": \"<string>\",\n  \"email\": \"<string>\",\n  \"phoneNumberOtp\": \"<string>\",\n  \"phoneNumberOtpRequestId\": \"<string>\"\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": "{{baseUrl}}/api/DigitalIdentity/Register"
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"data\": {\n    \"isEmailConfirmationRequired\": \"<boolean>\",\n    \"isEmailConfirmed\": \"<boolean>\",\n    \"isPhoneNumberConfirmationRequired\": \"<boolean>\",\n    \"isPhoneNumberConfirmed\": \"<boolean>\",\n    \"phoneNumberOtp\": \"<string>\",\n    \"phoneNumberOtpRequestId\": \"<uuid>\",\n    \"isDigitalIdentityVerified\": \"<boolean>\",\n    \"accessToken\": \"<string>\",\n    \"encryptedAccessToken\": \"<string>\",\n    \"expireInSeconds\": \"<integer>\",\n    \"userName\": \"<string>\",\n    \"userFullName\": \"<string>\",\n    \"user\": {\n      \"name\": \"<string>\",\n      \"surname\": \"<string>\",\n      \"fullName\": \"<string>\",\n      \"userName\": \"<string>\",\n      \"emailAddress\": \"<string>\",\n      \"phoneNumber\": \"<string>\",\n      \"idNumber\": \"<string>\"\n    }\n  },\n  \"error_code\": \"<integer>\",\n  \"error_message\": \"<string>\"\n}"
+										}
+									]
+								},
+								{
+									"name": "01 - Register StepVerifyPhone",
+									"event": [
+										{
+											"listen": "prerequest",
+											"script": {
+												"exec": [
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										},
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"pm.test(\"Set OtpRequestId\", function () {\r",
+													"    var jsonData = pm.response.json();\r",
+													"    pm.collectionVariables.set(\"reg_phoneNumberOtpRequestId\", jsonData.data.phoneNumberOtpRequestId);\r",
+													"});"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "text/plain"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"phoneNumber\": \"{{di_userPhoneNumber}}\"\n}",
+											"options": {
+												"raw": {
+													"headerFamily": "json",
+													"language": "json"
+												}
+											}
+										},
+										"url": "{{baseUrl}}/api/DigitalIdentity/Register/StepVerifyPhone"
+									},
+									"response": [
+										{
+											"name": "Success",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "text/plain"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"geoLocation\": \"<string>\",\n  \"imei\": \"<string>\",\n  \"phoneNumber\": \"<string>\",\n  \"password\": \"<string>\",\n  \"email\": \"<string>\",\n  \"phoneNumberOtp\": \"<string>\",\n  \"phoneNumberOtpRequestId\": \"<string>\"\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": "{{baseUrl}}/api/DigitalIdentity/Register"
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"data\": {\n    \"isEmailConfirmationRequired\": \"<boolean>\",\n    \"isEmailConfirmed\": \"<boolean>\",\n    \"isPhoneNumberConfirmationRequired\": \"<boolean>\",\n    \"isPhoneNumberConfirmed\": \"<boolean>\",\n    \"phoneNumberOtp\": \"<string>\",\n    \"phoneNumberOtpRequestId\": \"<uuid>\",\n    \"isDigitalIdentityVerified\": \"<boolean>\",\n    \"accessToken\": \"<string>\",\n    \"encryptedAccessToken\": \"<string>\",\n    \"expireInSeconds\": \"<integer>\",\n    \"userName\": \"<string>\",\n    \"userFullName\": \"<string>\",\n    \"user\": {\n      \"name\": \"<string>\",\n      \"surname\": \"<string>\",\n      \"fullName\": \"<string>\",\n      \"userName\": \"<string>\",\n      \"emailAddress\": \"<string>\",\n      \"phoneNumber\": \"<string>\",\n      \"idNumber\": \"<string>\"\n    }\n  },\n  \"error_code\": \"<integer>\",\n  \"error_message\": \"<string>\"\n}"
+										}
+									]
+								},
+								{
+									"name": "02 - Register Validate Phone OTP",
+									"event": [
+										{
+											"listen": "prerequest",
+											"script": {
+												"exec": [
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										},
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "text/plain"
+											},
+											{
+												"key": "ApiKey",
+												"value": "Nb1-JpHQjKpnkOumA_b-IsjW4xtBDuLi6u88rFgIL8M",
+												"disabled": true
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"phoneNumber\": \"{{di_userPhoneNumber}}\",\n  \"phoneNumberOtpRequestId\": \"{{reg_phoneNumberOtpRequestId}}\",\n  \"phoneNumberOtp\": \"\"\n}",
+											"options": {
+												"raw": {
+													"headerFamily": "json",
+													"language": "json"
+												}
+											}
+										},
+										"url": "{{baseUrl}}/api/DigitalIdentity/Register/StepVerifyPhone"
+									},
+									"response": [
+										{
+											"name": "Success",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "text/plain"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"geoLocation\": \"<string>\",\n  \"imei\": \"<string>\",\n  \"phoneNumber\": \"<string>\",\n  \"password\": \"<string>\",\n  \"email\": \"<string>\",\n  \"phoneNumberOtp\": \"<string>\",\n  \"phoneNumberOtpRequestId\": \"<string>\"\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": "{{baseUrl}}/api/DigitalIdentity/Register"
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"data\": {\n    \"isEmailConfirmationRequired\": \"<boolean>\",\n    \"isEmailConfirmed\": \"<boolean>\",\n    \"isPhoneNumberConfirmationRequired\": \"<boolean>\",\n    \"isPhoneNumberConfirmed\": \"<boolean>\",\n    \"phoneNumberOtp\": \"<string>\",\n    \"phoneNumberOtpRequestId\": \"<uuid>\",\n    \"isDigitalIdentityVerified\": \"<boolean>\",\n    \"accessToken\": \"<string>\",\n    \"encryptedAccessToken\": \"<string>\",\n    \"expireInSeconds\": \"<integer>\",\n    \"userName\": \"<string>\",\n    \"userFullName\": \"<string>\",\n    \"user\": {\n      \"name\": \"<string>\",\n      \"surname\": \"<string>\",\n      \"fullName\": \"<string>\",\n      \"userName\": \"<string>\",\n      \"emailAddress\": \"<string>\",\n      \"phoneNumber\": \"<string>\",\n      \"idNumber\": \"<string>\"\n    }\n  },\n  \"error_code\": \"<integer>\",\n  \"error_message\": \"<string>\"\n}"
+										}
+									]
+								},
+								{
+									"name": "03 - Register StepVerifyEmail",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"pm.test(\"Set reg_transaction_id\", function () {\r",
+													"    var jsonData = pm.response.json();\r",
+													"    pm.collectionVariables.set(\"reg_transaction_id\", jsonData.data.transactionId);\r",
+													"});\r",
+													"\r",
+													"pm.test(\"Set emailOtpRequestId\", function () {\r",
+													"    var jsonData = pm.response.json();\r",
+													"    pm.collectionVariables.set(\"reg_emailOtpRequestId\", jsonData.data.emailOtpRequestId);\r",
+													"});"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										},
+										{
+											"listen": "prerequest",
+											"script": {
+												"exec": [
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "text/plain"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n   \"email\": \"{{di_userEmail}}\"\n}",
+											"options": {
+												"raw": {
+													"headerFamily": "json",
+													"language": "json"
+												}
+											}
+										},
+										"url": "{{baseUrl}}/api/DigitalIdentity/Register/StepVerifyEmail"
+									},
+									"response": [
+										{
+											"name": "Success",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "text/plain"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"geoLocation\": \"<string>\",\n  \"imei\": \"<string>\",\n  \"phoneNumber\": \"<string>\",\n  \"password\": \"<string>\",\n  \"email\": \"<string>\",\n  \"phoneNumberOtp\": \"<string>\",\n  \"phoneNumberOtpRequestId\": \"<string>\"\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": "{{baseUrl}}/api/DigitalIdentity/Register"
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"data\": {\n    \"isEmailConfirmationRequired\": \"<boolean>\",\n    \"isEmailConfirmed\": \"<boolean>\",\n    \"isPhoneNumberConfirmationRequired\": \"<boolean>\",\n    \"isPhoneNumberConfirmed\": \"<boolean>\",\n    \"phoneNumberOtp\": \"<string>\",\n    \"phoneNumberOtpRequestId\": \"<uuid>\",\n    \"isDigitalIdentityVerified\": \"<boolean>\",\n    \"accessToken\": \"<string>\",\n    \"encryptedAccessToken\": \"<string>\",\n    \"expireInSeconds\": \"<integer>\",\n    \"userName\": \"<string>\",\n    \"userFullName\": \"<string>\",\n    \"user\": {\n      \"name\": \"<string>\",\n      \"surname\": \"<string>\",\n      \"fullName\": \"<string>\",\n      \"userName\": \"<string>\",\n      \"emailAddress\": \"<string>\",\n      \"phoneNumber\": \"<string>\",\n      \"idNumber\": \"<string>\"\n    }\n  },\n  \"error_code\": \"<integer>\",\n  \"error_message\": \"<string>\"\n}"
+										}
+									]
+								},
+								{
+									"name": "04 - Validate Email OTP",
+									"event": [
+										{
+											"listen": "prerequest",
+											"script": {
+												"exec": [
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										},
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "text/plain"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n   \"email\": \"{{di_userEmail}}\" ,\n   \"emailOtpRequestId\": \"{{reg_emailOtpRequestId}}\",\n   \"emailOtp\": \"\"\n}",
+											"options": {
+												"raw": {
+													"headerFamily": "json",
+													"language": "json"
+												}
+											}
+										},
+										"url": "{{baseUrl}}/api/DigitalIdentity/Register/StepVerifyEmail"
+									},
+									"response": [
+										{
+											"name": "Success",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "text/plain"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"geoLocation\": \"<string>\",\n  \"imei\": \"<string>\",\n  \"phoneNumber\": \"<string>\",\n  \"password\": \"<string>\",\n  \"email\": \"<string>\",\n  \"phoneNumberOtp\": \"<string>\",\n  \"phoneNumberOtpRequestId\": \"<string>\"\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": "{{baseUrl}}/api/DigitalIdentity/Register"
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"data\": {\n    \"isEmailConfirmationRequired\": \"<boolean>\",\n    \"isEmailConfirmed\": \"<boolean>\",\n    \"isPhoneNumberConfirmationRequired\": \"<boolean>\",\n    \"isPhoneNumberConfirmed\": \"<boolean>\",\n    \"phoneNumberOtp\": \"<string>\",\n    \"phoneNumberOtpRequestId\": \"<uuid>\",\n    \"isDigitalIdentityVerified\": \"<boolean>\",\n    \"accessToken\": \"<string>\",\n    \"encryptedAccessToken\": \"<string>\",\n    \"expireInSeconds\": \"<integer>\",\n    \"userName\": \"<string>\",\n    \"userFullName\": \"<string>\",\n    \"user\": {\n      \"name\": \"<string>\",\n      \"surname\": \"<string>\",\n      \"fullName\": \"<string>\",\n      \"userName\": \"<string>\",\n      \"emailAddress\": \"<string>\",\n      \"phoneNumber\": \"<string>\",\n      \"idNumber\": \"<string>\"\n    }\n  },\n  \"error_code\": \"<integer>\",\n  \"error_message\": \"<string>\"\n}"
+										}
+									]
+								},
+								{
+									"name": "05 - Register StepCreate",
+									"event": [
+										{
+											"listen": "prerequest",
+											"script": {
+												"exec": [
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										},
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"pm.test(\"Environment Set Access Token\", function () {\r",
+													"    var jsonData = pm.response.json();\r",
+													"    pm.environment.set(\"accessToken\", jsonData.data.accessToken);\r",
+													"});\r",
+													"\r",
+													"pm.test(\"Collection Set Access Token\", function () {\r",
+													"    var jsonData = pm.response.json();\r",
+													"    pm.collectionVariables.set(\"accessToken\", jsonData.data.accessToken);\r",
+													"});"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "text/plain"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"geoLocation\": {\n    \"latitude\": {{geoLocation_latitude}},\n    \"longitude\": {{geoLocation_longitude}}\n  },\n  \"imei\": \"{{device_imei}}\",\n  \"password\": \"{{di_userPassword}}\",\n  \"phoneNumberOtpRequestId\": \"{{reg_phoneNumberOtpRequestId}}\"\n  ,\"emailOtpRequestId\": \"{{reg_emailOtpRequestId}}\"\n  ,\"skipEmail\":\"false\"\n}",
+											"options": {
+												"raw": {
+													"headerFamily": "json",
+													"language": "json"
+												}
+											}
+										},
+										"url": "{{baseUrl}}/api/DigitalIdentity/Register/StepCreate"
+									},
+									"response": [
+										{
+											"name": "Success",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "text/plain"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"geoLocation\": \"<string>\",\n  \"imei\": \"<string>\",\n  \"phoneNumber\": \"<string>\",\n  \"password\": \"<string>\",\n  \"email\": \"<string>\",\n  \"phoneNumberOtp\": \"<string>\",\n  \"phoneNumberOtpRequestId\": \"<string>\"\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": "{{baseUrl}}/api/DigitalIdentity/Register"
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"data\": {\n    \"isEmailConfirmationRequired\": \"<boolean>\",\n    \"isEmailConfirmed\": \"<boolean>\",\n    \"isPhoneNumberConfirmationRequired\": \"<boolean>\",\n    \"isPhoneNumberConfirmed\": \"<boolean>\",\n    \"phoneNumberOtp\": \"<string>\",\n    \"phoneNumberOtpRequestId\": \"<uuid>\",\n    \"isDigitalIdentityVerified\": \"<boolean>\",\n    \"accessToken\": \"<string>\",\n    \"encryptedAccessToken\": \"<string>\",\n    \"expireInSeconds\": \"<integer>\",\n    \"userName\": \"<string>\",\n    \"userFullName\": \"<string>\",\n    \"user\": {\n      \"name\": \"<string>\",\n      \"surname\": \"<string>\",\n      \"fullName\": \"<string>\",\n      \"userName\": \"<string>\",\n      \"emailAddress\": \"<string>\",\n      \"phoneNumber\": \"<string>\",\n      \"idNumber\": \"<string>\"\n    }\n  },\n  \"error_code\": \"<integer>\",\n  \"error_message\": \"<string>\"\n}"
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "Login",
+							"item": [
+								{
+									"name": "Api Digitalidentity Login Post",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"pm.test(\"Set Access Token\", function () {\r",
+													"    var jsonData = pm.response.json();\r",
+													"    pm.collectionVariables.set(\"accessToken\", jsonData.data.accessToken);\r",
+													"});\r",
+													"\r",
+													"pm.test(\"Set Refresh Token\", function () {\r",
+													"    var jsonData = pm.response.json();\r",
+													"    pm.collectionVariables.set(\"refreshToken\", jsonData.data.refreshToken);\r",
+													"});\r",
+													"\r",
+													"pm.test(\"Set Phone OTP RequestId\", function () {\r",
+													"    var jsonData = pm.response.json();\r",
+													"    pm.collectionVariables.set(\"login_phoneNumberOtpRequestId\", jsonData.data.phoneNumberOtpRequestId);\r",
+													"});"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										},
+										{
+											"listen": "prerequest",
+											"script": {
+												"exec": [
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"auth": {
+											"type": "noauth"
+										},
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "text/plain"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"geoLocation\": {\n    \"latitude\": \"{{geoLocation_latitude}}\",\n    \"longitude\": {{geoLocation_longitude}}\n  },\n  \"imei\": \"{{device_imei}}\",\n  \"phoneNumber\": \"{{di_userPhoneNumber}}\",\n  \"password\": \"{{di_userPassword}}\"\n  ,\"phoneNumberOtpRequestId\": \"{{login_phoneNumberOtpRequestId}}\"\n   ,\"phoneNumberOtp\": \"\"\n}",
+											"options": {
+												"raw": {
+													"headerFamily": "json",
+													"language": "json"
+												}
+											}
+										},
+										"url": "{{baseUrl}}/api/DigitalIdentity/Login"
+									},
+									"response": [
+										{
+											"name": "Success",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "text/plain"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"idNumber\": \"<string>\",\n  \"geoLocation\": \"<string>\",\n  \"imei\": \"<string>\",\n  \"phoneNumber\": \"<string>\",\n  \"password\": \"<string>\",\n  \"email\": \"<string>\",\n  \"phoneNumberOtp\": \"<string>\",\n  \"phoneNumberOtpRequestId\": \"<string>\"\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": "{{baseUrl}}/api/DigitalIdentity/Login"
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"data\": {\n    \"hasPendingRequest\": \"<boolean>\",\n    \"isEmailConfirmationRequired\": \"<boolean>\",\n    \"isEmailConfirmed\": \"<boolean>\",\n    \"isPhoneNumberConfirmationRequired\": \"<boolean>\",\n    \"isPhoneNumberConfirmed\": \"<boolean>\",\n    \"phoneNumberOtp\": \"<string>\",\n    \"phoneNumberOtpRequestId\": \"<uuid>\",\n    \"isDigitalIdentityVerified\": \"<boolean>\",\n    \"accessToken\": \"<string>\",\n    \"encryptedAccessToken\": \"<string>\",\n    \"expireInSeconds\": \"<integer>\",\n    \"userName\": \"<string>\",\n    \"userFullName\": \"<string>\",\n    \"user\": {\n      \"name\": \"<string>\",\n      \"surname\": \"<string>\",\n      \"fullName\": \"<string>\",\n      \"userName\": \"<string>\",\n      \"emailAddress\": \"<string>\",\n      \"phoneNumber\": \"<string>\",\n      \"idNumber\": \"<string>\"\n    }\n  },\n  \"error_code\": \"<integer>\",\n  \"error_message\": \"<string>\"\n}"
+										}
+									]
+								},
+								{
+									"name": "Api DI RefreshToken Post",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"pm.test(\"Set Access Token\", function () {\r",
+													"    var jsonData = pm.response.json();\r",
+													"    pm.collectionVariables.set(\"accessToken\", jsonData.data.accessToken);\r",
+													"});\r",
+													"\r",
+													"pm.test(\"Set Refresh Token\", function () {\r",
+													"    var jsonData = pm.response.json();\r",
+													"    pm.collectionVariables.set(\"refreshToken\", jsonData.data.refreshToken);\r",
+													"});\r",
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"auth": {
+											"type": "noauth"
+										},
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"refreshToken\": \"{{refreshToken}}\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": "{{baseUrl}}/api/DigitalIdentity/RefreshToken"
+									},
+									"response": []
+								},
+								{
+									"name": "AdminLogin",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"pm.test(\"Set Access Token\", function () {\r",
+													"    var jsonData = pm.response.json();\r",
+													"    pm.collectionVariables.set(\"accessToken\", jsonData.data.accessToken);\r",
+													"    pm.collectionVariables.set(\"refreshToken\", jsonData.data.refreshToken)\r",
+													"});"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"auth": {
+											"type": "noauth"
+										},
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "text/plain"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"userNameOrEmailAddress\": \"{{adminUser}}\",\n  \"password\": \"{{adminUserPass}}\",\n  \"tenancyName\": \"{{tenancyName}}\"\n}",
+											"options": {
+												"raw": {
+													"headerFamily": "json",
+													"language": "json"
+												}
+											}
+										},
+										"url": "{{baseUrl}}/api/credentials/Login"
+									},
+									"response": [
+										{
+											"name": "Success",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "text/plain"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"idNumber\": \"<string>\",\n  \"geoLocation\": \"<string>\",\n  \"imei\": \"<string>\",\n  \"phoneNumber\": \"<string>\",\n  \"password\": \"<string>\",\n  \"email\": \"<string>\",\n  \"phoneNumberOtp\": \"<string>\",\n  \"phoneNumberOtpRequestId\": \"<string>\"\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": "{{baseUrl}}/api/DigitalIdentity/Login"
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"data\": {\n    \"hasPendingRequest\": \"<boolean>\",\n    \"isEmailConfirmationRequired\": \"<boolean>\",\n    \"isEmailConfirmed\": \"<boolean>\",\n    \"isPhoneNumberConfirmationRequired\": \"<boolean>\",\n    \"isPhoneNumberConfirmed\": \"<boolean>\",\n    \"phoneNumberOtp\": \"<string>\",\n    \"phoneNumberOtpRequestId\": \"<uuid>\",\n    \"isDigitalIdentityVerified\": \"<boolean>\",\n    \"accessToken\": \"<string>\",\n    \"encryptedAccessToken\": \"<string>\",\n    \"expireInSeconds\": \"<integer>\",\n    \"userName\": \"<string>\",\n    \"userFullName\": \"<string>\",\n    \"user\": {\n      \"name\": \"<string>\",\n      \"surname\": \"<string>\",\n      \"fullName\": \"<string>\",\n      \"userName\": \"<string>\",\n      \"emailAddress\": \"<string>\",\n      \"phoneNumber\": \"<string>\",\n      \"idNumber\": \"<string>\"\n    }\n  },\n  \"error_code\": \"<integer>\",\n  \"error_message\": \"<string>\"\n}"
+										}
+									]
+								},
+								{
+									"name": "Api Admin RefreshToken Post",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"pm.test(\"Set Access Token\", function () {\r",
+													"    var jsonData = pm.response.json();\r",
+													"    pm.environment.set(\"accessToken\", jsonData.data.accessToken);\r",
+													"});\r",
+													"\r",
+													"pm.test(\"Set phoneNumberOtpRequestId\", function () {\r",
+													"    var jsonData = pm.response.json();\r",
+													"    pm.collectionVariables.set(\"login_phoneNumberOtpRequestId\", jsonData.data.phoneNumberOtpRequestId);\r",
+													"});"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "text/plain"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}",
+											"options": {
+												"raw": {
+													"headerFamily": "json",
+													"language": "json"
+												}
+											}
+										},
+										"url": "{{baseUrl}}/api/credentials/RefreshToken"
+									},
+									"response": [
+										{
+											"name": "Success",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "text/plain"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"idNumber\": \"<string>\",\n  \"geoLocation\": \"<string>\",\n  \"imei\": \"<string>\",\n  \"phoneNumber\": \"<string>\",\n  \"password\": \"<string>\",\n  \"email\": \"<string>\",\n  \"phoneNumberOtp\": \"<string>\",\n  \"phoneNumberOtpRequestId\": \"<string>\"\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": "{{baseUrl}}/api/DigitalIdentity/Login"
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"data\": {\n    \"hasPendingRequest\": \"<boolean>\",\n    \"isEmailConfirmationRequired\": \"<boolean>\",\n    \"isEmailConfirmed\": \"<boolean>\",\n    \"isPhoneNumberConfirmationRequired\": \"<boolean>\",\n    \"isPhoneNumberConfirmed\": \"<boolean>\",\n    \"phoneNumberOtp\": \"<string>\",\n    \"phoneNumberOtpRequestId\": \"<uuid>\",\n    \"isDigitalIdentityVerified\": \"<boolean>\",\n    \"accessToken\": \"<string>\",\n    \"encryptedAccessToken\": \"<string>\",\n    \"expireInSeconds\": \"<integer>\",\n    \"userName\": \"<string>\",\n    \"userFullName\": \"<string>\",\n    \"user\": {\n      \"name\": \"<string>\",\n      \"surname\": \"<string>\",\n      \"fullName\": \"<string>\",\n      \"userName\": \"<string>\",\n      \"emailAddress\": \"<string>\",\n      \"phoneNumber\": \"<string>\",\n      \"idNumber\": \"<string>\"\n    }\n  },\n  \"error_code\": \"<integer>\",\n  \"error_message\": \"<string>\"\n}"
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "UserProfile",
+							"item": [
+								{
+									"name": "VerifyEmail",
+									"item": [
+										{
+											"name": "RequestEmailVerification",
+											"event": [
+												{
+													"listen": "test",
+													"script": {
+														"exec": [
+															"pm.test(\"Set emailOtpRequestId\", function () {\r",
+															"    var jsonData = pm.response.json();\r",
+															"    pm.collectionVariables.set(\"emailOtpRequestId\", jsonData.data.emailOtpRequestId);\r",
+															"    });\r",
+															"pm.test(\"Set transactionId\", function () {\r",
+															"    var jsonData = pm.response.json();\r",
+															"    pm.collectionVariables.set(\"transactionId\", jsonData.data.transactionId);\r",
+															"    });"
+														],
+														"type": "text/javascript",
+														"packages": {}
+													}
+												}
+											],
+											"request": {
+												"method": "POST",
+												"header": [],
+												"body": {
+													"mode": "raw",
+													"raw": "{\r\n    \"email\":\"{{di_userEmail}}\"\r\n}",
+													"options": {
+														"raw": {
+															"language": "json"
+														}
+													}
+												},
+												"url": "{{baseUrl}}/api/DigitalIdentity/VerifyEmail"
+											},
+											"response": []
+										},
+										{
+											"name": "VerifyEmailOTP",
+											"request": {
+												"method": "POST",
+												"header": [],
+												"body": {
+													"mode": "raw",
+													"raw": "{\r\n    \"email\":\"{{di_userEmail}}\",\r\n    \"emailOtp\":\"\",  //to be added manually.\r\n    \"emailOtpRequestId\":\"{{emailOtpRequestId}}\"\r\n}",
+													"options": {
+														"raw": {
+															"language": "json"
+														}
+													}
+												},
+												"url": "{{baseUrl}}/api/DigitalIdentity/VerifyEmail"
+											},
+											"response": []
+										}
+									],
+									"description": "To be called separately in case E-mail was skipped during registration."
+								},
+								{
+									"name": "UpdateEmail",
+									"item": [
+										{
+											"name": "UpdateEmailRequest",
+											"event": [
+												{
+													"listen": "test",
+													"script": {
+														"exec": [
+															"pm.test(\"Set updateEmailOtpRequestId\", function () {\r",
+															"    var jsonData = pm.response.json();\r",
+															"    pm.collectionVariables.set(\"updateEmailOtpRequestId\", jsonData.data.emailOtpRequestId);\r",
+															"});"
+														],
+														"type": "text/javascript",
+														"packages": {}
+													}
+												},
+												{
+													"listen": "prerequest",
+													"script": {
+														"exec": [
+															""
+														],
+														"type": "text/javascript",
+														"packages": {}
+													}
+												}
+											],
+											"request": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "text/plain"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"email\": \"p.a.youssef@gmail.com\"\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": "{{baseUrl}}/api/DigitalIdentity/UpdateEmailRequest"
+											},
+											"response": [
+												{
+													"name": "Success",
+													"originalRequest": {
+														"method": "POST",
+														"header": [
+															{
+																"key": "Content-Type",
+																"value": "application/json"
+															},
+															{
+																"key": "Accept",
+																"value": "text/plain"
+															}
+														],
+														"body": {
+															"mode": "raw",
+															"raw": "{\n  \"idNumber\": \"<string>\",\n  \"geoLocation\": \"<string>\",\n  \"imei\": \"<string>\",\n  \"phoneNumber\": \"<string>\",\n  \"password\": \"<string>\",\n  \"email\": \"<string>\",\n  \"phoneNumberOtp\": \"<string>\",\n  \"phoneNumberOtpRequestId\": \"<string>\"\n}",
+															"options": {
+																"raw": {
+																	"headerFamily": "json",
+																	"language": "json"
+																}
+															}
+														},
+														"url": "{{baseUrl}}/api/DigitalIdentity/Login"
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "json",
+													"header": [
+														{
+															"key": "Content-Type",
+															"value": "application/json"
+														}
+													],
+													"cookie": [],
+													"body": "{\n  \"data\": {\n    \"hasPendingRequest\": \"<boolean>\",\n    \"isEmailConfirmationRequired\": \"<boolean>\",\n    \"isEmailConfirmed\": \"<boolean>\",\n    \"isPhoneNumberConfirmationRequired\": \"<boolean>\",\n    \"isPhoneNumberConfirmed\": \"<boolean>\",\n    \"phoneNumberOtp\": \"<string>\",\n    \"phoneNumberOtpRequestId\": \"<uuid>\",\n    \"isDigitalIdentityVerified\": \"<boolean>\",\n    \"accessToken\": \"<string>\",\n    \"encryptedAccessToken\": \"<string>\",\n    \"expireInSeconds\": \"<integer>\",\n    \"userName\": \"<string>\",\n    \"userFullName\": \"<string>\",\n    \"user\": {\n      \"name\": \"<string>\",\n      \"surname\": \"<string>\",\n      \"fullName\": \"<string>\",\n      \"userName\": \"<string>\",\n      \"emailAddress\": \"<string>\",\n      \"phoneNumber\": \"<string>\",\n      \"idNumber\": \"<string>\"\n    }\n  },\n  \"error_code\": \"<integer>\",\n  \"error_message\": \"<string>\"\n}"
+												}
+											]
+										},
+										{
+											"name": "ValidateUpdateEmailRequestOtp",
+											"event": [
+												{
+													"listen": "test",
+													"script": {
+														"exec": [
+															""
+														],
+														"type": "text/javascript",
+														"packages": {}
+													}
+												},
+												{
+													"listen": "prerequest",
+													"script": {
+														"exec": [
+															""
+														],
+														"type": "text/javascript",
+														"packages": {}
+													}
+												}
+											],
+											"request": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "text/plain"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"emailOtpRequestId\": \"{{updateEmailOtpRequestId}}\",\n  \"emailOtp\": \"\"\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": "{{baseUrl}}/api/DigitalIdentity/ValidateUpdateEmailRequestOtp"
+											},
+											"response": [
+												{
+													"name": "Success",
+													"originalRequest": {
+														"method": "POST",
+														"header": [
+															{
+																"key": "Content-Type",
+																"value": "application/json"
+															},
+															{
+																"key": "Accept",
+																"value": "text/plain"
+															}
+														],
+														"body": {
+															"mode": "raw",
+															"raw": "{\n  \"idNumber\": \"<string>\",\n  \"geoLocation\": \"<string>\",\n  \"imei\": \"<string>\",\n  \"phoneNumber\": \"<string>\",\n  \"password\": \"<string>\",\n  \"email\": \"<string>\",\n  \"phoneNumberOtp\": \"<string>\",\n  \"phoneNumberOtpRequestId\": \"<string>\"\n}",
+															"options": {
+																"raw": {
+																	"headerFamily": "json",
+																	"language": "json"
+																}
+															}
+														},
+														"url": "{{baseUrl}}/api/DigitalIdentity/Login"
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "json",
+													"header": [
+														{
+															"key": "Content-Type",
+															"value": "application/json"
+														}
+													],
+													"cookie": [],
+													"body": "{\n  \"data\": {\n    \"hasPendingRequest\": \"<boolean>\",\n    \"isEmailConfirmationRequired\": \"<boolean>\",\n    \"isEmailConfirmed\": \"<boolean>\",\n    \"isPhoneNumberConfirmationRequired\": \"<boolean>\",\n    \"isPhoneNumberConfirmed\": \"<boolean>\",\n    \"phoneNumberOtp\": \"<string>\",\n    \"phoneNumberOtpRequestId\": \"<uuid>\",\n    \"isDigitalIdentityVerified\": \"<boolean>\",\n    \"accessToken\": \"<string>\",\n    \"encryptedAccessToken\": \"<string>\",\n    \"expireInSeconds\": \"<integer>\",\n    \"userName\": \"<string>\",\n    \"userFullName\": \"<string>\",\n    \"user\": {\n      \"name\": \"<string>\",\n      \"surname\": \"<string>\",\n      \"fullName\": \"<string>\",\n      \"userName\": \"<string>\",\n      \"emailAddress\": \"<string>\",\n      \"phoneNumber\": \"<string>\",\n      \"idNumber\": \"<string>\"\n    }\n  },\n  \"error_code\": \"<integer>\",\n  \"error_message\": \"<string>\"\n}"
+												}
+											]
+										}
+									]
+								},
+								{
+									"name": "UpdatePhone",
+									"item": [
+										{
+											"name": "SendPhoneOtp",
+											"event": [
+												{
+													"listen": "test",
+													"script": {
+														"exec": [
+															"pm.test(\"Set phoneNumberOtpRequestId\", function () {\r",
+															"    var jsonData = pm.response.json();\r",
+															"    pm.collectionVariables.set(\"phoneNumberOtpRequestId\", jsonData.data.phoneNumberOtpRequestId);\r",
+															"});"
+														],
+														"type": "text/javascript",
+														"packages": {}
+													}
+												},
+												{
+													"listen": "prerequest",
+													"script": {
+														"exec": [
+															""
+														],
+														"type": "text/javascript",
+														"packages": {}
+													}
+												}
+											],
+											"request": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "text/plain"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"phoneNumber\": \"\",\n  \"password\":\"{{di_userPassword}}\"\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": "{{baseUrl}}/api/DigitalIdentity/UpdatePhone/SendPhoneOtp"
+											},
+											"response": [
+												{
+													"name": "Success",
+													"originalRequest": {
+														"method": "POST",
+														"header": [
+															{
+																"key": "Content-Type",
+																"value": "application/json"
+															},
+															{
+																"key": "Accept",
+																"value": "text/plain"
+															}
+														],
+														"body": {
+															"mode": "raw",
+															"raw": "{\n  \"idNumber\": \"<string>\",\n  \"geoLocation\": \"<string>\",\n  \"imei\": \"<string>\",\n  \"phoneNumber\": \"<string>\",\n  \"password\": \"<string>\",\n  \"email\": \"<string>\",\n  \"phoneNumberOtp\": \"<string>\",\n  \"phoneNumberOtpRequestId\": \"<string>\"\n}",
+															"options": {
+																"raw": {
+																	"headerFamily": "json",
+																	"language": "json"
+																}
+															}
+														},
+														"url": "{{baseUrl}}/api/DigitalIdentity/Login"
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "json",
+													"header": [
+														{
+															"key": "Content-Type",
+															"value": "application/json"
+														}
+													],
+													"cookie": [],
+													"body": "{\n  \"data\": {\n    \"hasPendingRequest\": \"<boolean>\",\n    \"isEmailConfirmationRequired\": \"<boolean>\",\n    \"isEmailConfirmed\": \"<boolean>\",\n    \"isPhoneNumberConfirmationRequired\": \"<boolean>\",\n    \"isPhoneNumberConfirmed\": \"<boolean>\",\n    \"phoneNumberOtp\": \"<string>\",\n    \"phoneNumberOtpRequestId\": \"<uuid>\",\n    \"isDigitalIdentityVerified\": \"<boolean>\",\n    \"accessToken\": \"<string>\",\n    \"encryptedAccessToken\": \"<string>\",\n    \"expireInSeconds\": \"<integer>\",\n    \"userName\": \"<string>\",\n    \"userFullName\": \"<string>\",\n    \"user\": {\n      \"name\": \"<string>\",\n      \"surname\": \"<string>\",\n      \"fullName\": \"<string>\",\n      \"userName\": \"<string>\",\n      \"emailAddress\": \"<string>\",\n      \"phoneNumber\": \"<string>\",\n      \"idNumber\": \"<string>\"\n    }\n  },\n  \"error_code\": \"<integer>\",\n  \"error_message\": \"<string>\"\n}"
+												}
+											]
+										},
+										{
+											"name": "ReValidateLiveness",
+											"event": [
+												{
+													"listen": "test",
+													"script": {
+														"exec": [
+															""
+														],
+														"type": "text/javascript",
+														"packages": {}
+													}
+												},
+												{
+													"listen": "prerequest",
+													"script": {
+														"exec": [
+															""
+														],
+														"type": "text/javascript",
+														"packages": {}
+													}
+												}
+											],
+											"request": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "text/plain"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"phoneNumber\": \"\",\n  \"password\": \"{{di_userPassword}}\",\n  \"image\":\"\"\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": "{{baseUrl}}/api/DigitalIdentity/UpdatePhone/ReValidateLiveness"
+											},
+											"response": [
+												{
+													"name": "Success",
+													"originalRequest": {
+														"method": "POST",
+														"header": [
+															{
+																"key": "Content-Type",
+																"value": "application/json"
+															},
+															{
+																"key": "Accept",
+																"value": "text/plain"
+															}
+														],
+														"body": {
+															"mode": "raw",
+															"raw": "{\n  \"idNumber\": \"<string>\",\n  \"geoLocation\": \"<string>\",\n  \"imei\": \"<string>\",\n  \"phoneNumber\": \"<string>\",\n  \"password\": \"<string>\",\n  \"email\": \"<string>\",\n  \"phoneNumberOtp\": \"<string>\",\n  \"phoneNumberOtpRequestId\": \"<string>\"\n}",
+															"options": {
+																"raw": {
+																	"headerFamily": "json",
+																	"language": "json"
+																}
+															}
+														},
+														"url": "{{baseUrl}}/api/DigitalIdentity/Login"
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "json",
+													"header": [
+														{
+															"key": "Content-Type",
+															"value": "application/json"
+														}
+													],
+													"cookie": [],
+													"body": "{\n  \"data\": {\n    \"hasPendingRequest\": \"<boolean>\",\n    \"isEmailConfirmationRequired\": \"<boolean>\",\n    \"isEmailConfirmed\": \"<boolean>\",\n    \"isPhoneNumberConfirmationRequired\": \"<boolean>\",\n    \"isPhoneNumberConfirmed\": \"<boolean>\",\n    \"phoneNumberOtp\": \"<string>\",\n    \"phoneNumberOtpRequestId\": \"<uuid>\",\n    \"isDigitalIdentityVerified\": \"<boolean>\",\n    \"accessToken\": \"<string>\",\n    \"encryptedAccessToken\": \"<string>\",\n    \"expireInSeconds\": \"<integer>\",\n    \"userName\": \"<string>\",\n    \"userFullName\": \"<string>\",\n    \"user\": {\n      \"name\": \"<string>\",\n      \"surname\": \"<string>\",\n      \"fullName\": \"<string>\",\n      \"userName\": \"<string>\",\n      \"emailAddress\": \"<string>\",\n      \"phoneNumber\": \"<string>\",\n      \"idNumber\": \"<string>\"\n    }\n  },\n  \"error_code\": \"<integer>\",\n  \"error_message\": \"<string>\"\n}"
+												}
+											]
+										},
+										{
+											"name": "ValidatePhoneOtp",
+											"request": {
+												"method": "POST",
+												"header": [],
+												"body": {
+													"mode": "raw",
+													"raw": "{\r\n    \"phoneNumberOtpRequestId\":\"{{phoneNumberOtpRequestId}}\",\r\n    \"phoneNumberOtp\":\"\"\r\n}",
+													"options": {
+														"raw": {
+															"language": "json"
+														}
+													}
+												},
+												"url": "{{baseUrl}}/api/DigitalIdentity/UpdatePhone/ValidatePhoneOtp"
+											},
+											"response": []
+										}
+									]
+								},
+								{
+									"name": "ChangePassword",
+									"item": [
+										{
+											"name": "Request",
+											"event": [
+												{
+													"listen": "test",
+													"script": {
+														"exec": [
+															"\r",
+															"pm.test(\"Set Access Token\", function () {\r",
+															"    var accessToken = pm.response.json().data.accessToken;\r",
+															"    pm.expect(accessToken).to.not.be.null;\r",
+															"    if(accessToken!=null){\r",
+															"        pm.collectionVariables.set(\"accessToken\", accessToken);\r",
+															"    }\r",
+															"});\r",
+															"pm.test(\"Set Refresh Token\", function () {\r",
+															"    var refreshToken = pm.response.json().data.refreshToken;\r",
+															"    pm.expect(refreshToken).to.not.be.null;\r",
+															"    if(refreshToken!=null){\r",
+															"        pm.collectionVariables.set(\"refreshToken\", refreshToken);\r",
+															"    }\r",
+															"});\r",
+															"\r",
+															"pm.test(\"Set Email OTP RequestId\", function () {\r",
+															"    var changePassword_emailOtpRequestId = pm.response.json().data.emailOtpRequestId;\r",
+															"        pm.expect(changePassword_emailOtpRequestId).to.not.be.null;\r",
+															"        if(changePassword_emailOtpRequestId!=null){\r",
+															"            pm.collectionVariables.set(\"resetPass_emailOtpRequestId\", changePassword_emailOtpRequestId);\r",
+															"        }\r",
+															"});"
+														],
+														"type": "text/javascript",
+														"packages": {}
+													}
+												}
+											],
+											"request": {
+												"method": "POST",
+												"header": [],
+												"body": {
+													"mode": "raw",
+													"raw": "{\r\n  \"currentPassword\": \"{{di_userPassword}}\",\r\n  \"newPassword\": \"{{di_userPassword}}\"\r\n}",
+													"options": {
+														"raw": {
+															"language": "json"
+														}
+													}
+												},
+												"url": "{{baseUrl}}/api/DigitalIdentity/ChangePasswordRequest"
+											},
+											"response": []
+										},
+										{
+											"name": "Validate",
+											"request": {
+												"method": "POST",
+												"header": [],
+												"body": {
+													"mode": "raw",
+													"raw": "{\r\n  \"currentPassword\": \"{{di_userPassword}}\",\r\n  \"newPassword\": \"{{di_userPassword}}\",\r\n  \"emailOtpRequestId\": \"{{resetPass_emailOtpRequestId}}\",\r\n  \"emailOtp\": \"\"\r\n}",
+													"options": {
+														"raw": {
+															"language": "json"
+														}
+													}
+												},
+												"url": "{{baseUrl}}/api/DigitalIdentity/ValidateChangePasswordRequest"
+											},
+											"response": []
+										}
+									]
+								},
+								{
+									"name": "ResetPassword",
+									"item": [
+										{
+											"name": "SendEmailOtp",
+											"event": [
+												{
+													"listen": "test",
+													"script": {
+														"exec": [
+															"pm.test(\"Set emailOtpRequestId\",function() {\r",
+															"    var response = pm.response.json();\r",
+															"    pm.collectionVariables.set(\"resetPass_emailOtpRequestId\", response.data.emailOtpRequestId);\r",
+															"});"
+														],
+														"type": "text/javascript",
+														"packages": {}
+													}
+												}
+											],
+											"request": {
+												"auth": {
+													"type": "noauth"
+												},
+												"method": "POST",
+												"header": [],
+												"body": {
+													"mode": "raw",
+													"raw": "{\r\n    \"emailOrPhoneNumber\":\"{{di_userPhoneNumber}}\",\r\n    \"idNumber\":\"\"\r\n}",
+													"options": {
+														"raw": {
+															"language": "json"
+														}
+													}
+												},
+												"url": "{{baseUrl}}/api/DigitalIdentity/ForgetPassword/SendEmailOtp"
+											},
+											"response": []
+										},
+										{
+											"name": "ValidateEmailOtp",
+											"event": [
+												{
+													"listen": "test",
+													"script": {
+														"exec": [
+															"pm.test(\"Set phoneOtpRequestId\",function() {\r",
+															"    var response = pm.response.json();\r",
+															"    pm.collectionVariables.set(\"resetPass_phoneOtpRequestId\", response.data.phoneNumberOtpRequestId);\r",
+															"});"
+														],
+														"type": "text/javascript",
+														"packages": {}
+													}
+												}
+											],
+											"request": {
+												"method": "POST",
+												"header": [],
+												"body": {
+													"mode": "raw",
+													"raw": "{\r\n  \"emailOrPhoneNumber\": \"{{di_userPhoneNumber}}\",     //required\r\n  \"idNumber\": \"28909120103273\",\r\n  \"emailOtpRequestId\": \"{{resetPass_emailOtpRequestId}}\",\r\n  \"emailOtp\": \"\"\r\n}",
+													"options": {
+														"raw": {
+															"language": "json"
+														}
+													}
+												},
+												"url": "{{baseUrl}}/api/DigitalIdentity/ForgetPassword/ValidateEmailOtp"
+											},
+											"response": []
+										},
+										{
+											"name": "ValidatePhoneOtp",
+											"event": [
+												{
+													"listen": "test",
+													"script": {
+														"exec": [
+															"pm.test(\"Set userId\",function() {\r",
+															"    var response = pm.response.json();\r",
+															"    pm.collectionVariables.set(\"resetPass_userId\", response.data.userId);\r",
+															"});\r",
+															"\r",
+															"pm.test(\"Set passwordResetCode\",function() {\r",
+															"    var response = pm.response.json();\r",
+															"    pm.collectionVariables.set(\"resetPass_passwordResetCode\", response.data.passwordResetCode);\r",
+															"});"
+														],
+														"type": "text/javascript",
+														"packages": {}
+													}
+												}
+											],
+											"request": {
+												"method": "POST",
+												"header": [],
+												"body": {
+													"mode": "raw",
+													"raw": "{\r\n  \"emailOrPhoneNumber\": \"{{di_userPhoneNumber}}\",\r\n  \"idNumber\": \"\",\r\n  \"phoneNumberOtpRequestId\": \"{{resetPass_phoneOtpRequestId}}\",\r\n  \"phoneNumberOtp\": \"\"\r\n}",
+													"options": {
+														"raw": {
+															"language": "json"
+														}
+													}
+												},
+												"url": "{{baseUrl}}/api/DigitalIdentity/ForgetPassword/ValidatePhoneOtp"
+											},
+											"response": []
+										},
+										{
+											"name": "Reset",
+											"request": {
+												"method": "POST",
+												"header": [],
+												"body": {
+													"mode": "raw",
+													"raw": "{\r\n  \"userId\": {{resetPass_userId}},\r\n  \"resetCode\": \"{{resetPass_passwordResetCode}}\",\r\n  \"password\": \"{{di_userPassword}}\"\r\n}",
+													"options": {
+														"raw": {
+															"language": "json"
+														}
+													}
+												},
+												"url": "{{baseUrl}}/api/DigitalIdentity/ForgetPassword/Reset"
+											},
+											"response": []
+										},
+										{
+											"name": "SendPasswordResetCode",
+											"request": {
+												"method": "POST",
+												"header": [],
+												"body": {
+													"mode": "raw",
+													"raw": "{\r\n  \"emailAddress\": \"{{di_userEmail}}\"\r\n}",
+													"options": {
+														"raw": {
+															"language": "json"
+														}
+													}
+												},
+												"url": "{{baseUrl}}/api/DigitalIdentity/SendPasswordResetCode"
+											},
+											"response": []
+										}
+									]
+								},
+								{
+									"name": "ResetPasswordByPhone",
+									"item": [
+										{
+											"name": "SendPhoneOtp",
+											"event": [
+												{
+													"listen": "test",
+													"script": {
+														"exec": [
+															"pm.test(\"Set phoneOtpRequestId\",function() {\r",
+															"    var response = pm.response.json();\r",
+															"    pm.collectionVariables.set(\"resetPass_phoneOtpRequestId\", response.data.phoneNumberOtpRequestId);\r",
+															"});"
+														],
+														"type": "text/javascript",
+														"packages": {}
+													}
+												}
+											],
+											"request": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "accept",
+														"value": "text/plain"
+													},
+													{
+														"key": "Content-Type",
+														"value": "application/json-patch+json"
+													},
+													{
+														"key": "X-XSRF-TOKEN",
+														"value": "null"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"phoneNumber\": \"{{di_userPhoneNumber}}\"\n}",
+													"options": {
+														"raw": {
+															"language": "json"
+														}
+													}
+												},
+												"url": "{{baseUrl}}/api/DigitalIdentity/ForgetPasswordByPhone/SendPhoneOtp"
+											},
+											"response": []
+										},
+										{
+											"name": "ValidatePhoneOtp",
+											"event": [
+												{
+													"listen": "test",
+													"script": {
+														"exec": [
+															"pm.test(\"Set userId\",function() {\r",
+															"    var response = pm.response.json();\r",
+															"    pm.collectionVariables.set(\"resetPass_userId\", response.data.userId);\r",
+															"});\r",
+															"\r",
+															"pm.test(\"Set passwordResetCode\",function() {\r",
+															"    var response = pm.response.json();\r",
+															"    pm.collectionVariables.set(\"resetPass_passwordResetCode\", response.data.passwordResetCode);\r",
+															"});"
+														],
+														"type": "text/javascript",
+														"packages": {}
+													}
+												}
+											],
+											"request": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "accept",
+														"value": "text/plain"
+													},
+													{
+														"key": "Content-Type",
+														"value": "application/json-patch+json"
+													},
+													{
+														"key": "X-XSRF-TOKEN",
+														"value": "null"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"phoneNumber\": \"{{di_userPhoneNumber}}\",\n  \"phoneNumberOtpRequestId\": \"{{resetPass_phoneOtpRequestId}}\",\n  \"phoneNumberOtp\": \"\"\n}",
+													"options": {
+														"raw": {
+															"language": "json"
+														}
+													}
+												},
+												"url": "{{baseUrl}}/api/DigitalIdentity/ForgetPasswordByPhone/ValidatePhoneOtp"
+											},
+											"response": []
+										},
+										{
+											"name": "Reset",
+											"request": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "accept",
+														"value": "text/plain"
+													},
+													{
+														"key": "Content-Type",
+														"value": "application/json-patch+json"
+													},
+													{
+														"key": "X-XSRF-TOKEN",
+														"value": "null"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"userId\": {{resetPass_userId}},\n  \"resetCode\": \"{{resetPass_passwordResetCode}}\",\n  \"password\": \"\"\n}",
+													"options": {
+														"raw": {
+															"language": "json"
+														}
+													}
+												},
+												"url": "https://api.vlenseg.com/api/DigitalIdentity/ForgetPasswordByPhone/Reset"
+											},
+											"response": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "verify",
+							"item": [
+								{
+									"name": "id",
+									"item": [
+										{
+											"name": "front",
+											"item": [
+												{
+													"name": "Api Digitalidentity Verify Id Front Post",
+													"event": [
+														{
+															"listen": "prerequest",
+															"script": {
+																"exec": [
+																	"function uuidv4() {\r",
+																	"    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'\r",
+																	"    .replace(/[xy]/g, function (c) {\r",
+																	"        const r = Math.random() * 16 | 0, \r",
+																	"            v = c == 'x' ? r : (r & 0x3 | 0x8);\r",
+																	"        return v.toString(16);\r",
+																	"    });\r",
+																	"}\r",
+																	"pm.collectionVariables.set(\"verify_transaction_id\", uuidv4());"
+																],
+																"type": "text/javascript",
+																"packages": {}
+															}
+														}
+													],
+													"request": {
+														"method": "POST",
+														"header": [
+															{
+																"key": "Content-Type",
+																"value": "application/json"
+															},
+															{
+																"key": "Accept",
+																"value": "text/plain"
+															}
+														],
+														"body": {
+															"mode": "raw",
+															"raw": "{\n  \"transaction_id\": \"{{verify_transaction_id}}\",\n  \"image\": \"{{di_ID_front}}\"\n//   ,\"getExtractedData\":\"true\"\n}",
+															"options": {
+																"raw": {
+																	"headerFamily": "json",
+																	"language": "json"
+																}
+															}
+														},
+														"url": "{{baseUrl}}/api/DigitalIdentity/verify/id/front"
+													},
+													"response": [
+														{
+															"name": "Success",
+															"originalRequest": {
+																"method": "POST",
+																"header": [
+																	{
+																		"key": "Content-Type",
+																		"value": "application/json"
+																	},
+																	{
+																		"key": "Accept",
+																		"value": "text/plain"
+																	}
+																],
+																"body": {
+																	"mode": "raw",
+																	"raw": "{\n  \"image\": \"<string>\",\n  \"transaction_id\": \"<string>\",\n  \"client_transaction_id\": \"<string>\",\n  \"request_id\": \"<string>\"\n}",
+																	"options": {
+																		"raw": {
+																			"headerFamily": "json",
+																			"language": "json"
+																		}
+																	}
+																},
+																"url": "{{baseUrl}}/api/DigitalIdentity/verify/id/front"
+															},
+															"status": "OK",
+															"code": 200,
+															"_postman_previewlanguage": "json",
+															"header": [
+																{
+																	"key": "Content-Type",
+																	"value": "application/json"
+																}
+															],
+															"cookie": [],
+															"body": "{\n  \"services\": {\n    \"Validations\": {\n      \"validation_errors\": [\n        {\n          \"field\": \"<string>\",\n          \"value\": \"<string>\",\n          \"errors\": [\n            {\n              \"code\": \"<integer>\",\n              \"message\": \"<string>\"\n            },\n            {\n              \"code\": \"<integer>\",\n              \"message\": \"<string>\"\n            }\n          ]\n        },\n        {\n          \"field\": \"<string>\",\n          \"value\": \"<string>\",\n          \"errors\": [\n            {\n              \"code\": \"<integer>\",\n              \"message\": \"<string>\"\n            },\n            {\n              \"code\": \"<integer>\",\n              \"message\": \"<string>\"\n            }\n          ]\n        }\n      ]\n    },\n    \"validations\": {\n      \"validation_errors\": [\n        {\n          \"field\": \"<string>\",\n          \"value\": \"<string>\",\n          \"errors\": [\n            {\n              \"code\": \"<integer>\",\n              \"message\": \"<string>\"\n            },\n            {\n              \"code\": \"<integer>\",\n              \"message\": \"<string>\"\n            }\n          ]\n        },\n        {\n          \"field\": \"<string>\",\n          \"value\": \"<string>\",\n          \"errors\": [\n            {\n              \"code\": \"<integer>\",\n              \"message\": \"<string>\"\n            },\n            {\n              \"code\": \"<integer>\",\n              \"message\": \"<string>\"\n            }\n          ]\n        }\n      ]\n    },\n    \"spoofing\": {\n      \"fake\": \"<boolean>\"\n    },\n    \"classification\": {\n      \"doc_type\": \"<string>\"\n    },\n    \"liveness\": \"<boolean>\",\n    \"AML\": {\n      \"AML_matched\": \"<boolean>\",\n      \"data\": [\n        {\n          \"caseNo\": \"<string>\",\n          \"caseYear\": \"<integer>\",\n          \"recordDate\": \"<dateTime>\",\n          \"fullName\": \"<string>\",\n          \"idNumber\": \"<string>\",\n          \"dateOfBirth\": \"<dateTime>\"\n        },\n        {\n          \"caseNo\": \"<string>\",\n          \"caseYear\": \"<integer>\",\n          \"recordDate\": \"<dateTime>\",\n          \"fullName\": \"<string>\",\n          \"idNumber\": \"<string>\",\n          \"dateOfBirth\": \"<dateTime>\"\n        }\n      ]\n    }\n  },\n  \"data\": {\n    \"isVerificationProcessCompleted\": \"<boolean>\",\n    \"isDigitalIdentityVerified\": \"<boolean>\",\n    \"user\": {\n      \"name\": \"<string>\",\n      \"surname\": \"<string>\",\n      \"fullName\": \"<string>\",\n      \"userName\": \"<string>\",\n      \"emailAddress\": \"<string>\",\n      \"phoneNumber\": \"<string>\",\n      \"idNumber\": \"<string>\"\n    }\n  },\n  \"error_code\": \"<integer>\",\n  \"error_message\": \"<string>\"\n}"
+														}
+													]
+												}
+											]
+										},
+										{
+											"name": "back",
+											"item": [
+												{
+													"name": "Api Digitalidentity Verify Id Back Post",
+													"event": [
+														{
+															"listen": "prerequest",
+															"script": {
+																"exec": [
+																	"// function uuidv4() {\r",
+																	"//     return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'\r",
+																	"//     .replace(/[xy]/g, function (c) {\r",
+																	"//         const r = Math.random() * 16 | 0, \r",
+																	"//             v = c == 'x' ? r : (r & 0x3 | 0x8);\r",
+																	"//         return v.toString(16);\r",
+																	"//     });\r",
+																	"// }\r",
+																	"// pm.collectionVariables.set(\"verify_transaction_id\", uuidv4());"
+																],
+																"type": "text/javascript",
+																"packages": {}
+															}
+														}
+													],
+													"request": {
+														"method": "POST",
+														"header": [
+															{
+																"key": "Content-Type",
+																"value": "application/json"
+															},
+															{
+																"key": "Accept",
+																"value": "text/plain"
+															}
+														],
+														"body": {
+															"mode": "raw",
+															"raw": "{\n  \"transaction_id\": \"{{verify_transaction_id}}\",\n  \"image\": \"{{di_ID_back}}\"\n//   ,\"getExtractedData\":\"true\"\n}",
+															"options": {
+																"raw": {
+																	"headerFamily": "json",
+																	"language": "json"
+																}
+															}
+														},
+														"url": "{{baseUrl}}/api/DigitalIdentity/verify/id/back"
+													},
+													"response": [
+														{
+															"name": "Success",
+															"originalRequest": {
+																"method": "POST",
+																"header": [
+																	{
+																		"key": "Content-Type",
+																		"value": "application/json"
+																	},
+																	{
+																		"key": "Accept",
+																		"value": "text/plain"
+																	}
+																],
+																"body": {
+																	"mode": "raw",
+																	"raw": "{\n  \"image\": \"<string>\",\n  \"transaction_id\": \"<string>\",\n  \"client_transaction_id\": \"<string>\",\n  \"request_id\": \"<string>\"\n}",
+																	"options": {
+																		"raw": {
+																			"headerFamily": "json",
+																			"language": "json"
+																		}
+																	}
+																},
+																"url": "{{baseUrl}}/api/DigitalIdentity/verify/id/back"
+															},
+															"status": "OK",
+															"code": 200,
+															"_postman_previewlanguage": "json",
+															"header": [
+																{
+																	"key": "Content-Type",
+																	"value": "application/json"
+																}
+															],
+															"cookie": [],
+															"body": "{\n  \"services\": {\n    \"Validations\": {\n      \"validation_errors\": [\n        {\n          \"field\": \"<string>\",\n          \"value\": \"<string>\",\n          \"errors\": [\n            {\n              \"code\": \"<integer>\",\n              \"message\": \"<string>\"\n            },\n            {\n              \"code\": \"<integer>\",\n              \"message\": \"<string>\"\n            }\n          ]\n        },\n        {\n          \"field\": \"<string>\",\n          \"value\": \"<string>\",\n          \"errors\": [\n            {\n              \"code\": \"<integer>\",\n              \"message\": \"<string>\"\n            },\n            {\n              \"code\": \"<integer>\",\n              \"message\": \"<string>\"\n            }\n          ]\n        }\n      ]\n    },\n    \"validations\": {\n      \"validation_errors\": [\n        {\n          \"field\": \"<string>\",\n          \"value\": \"<string>\",\n          \"errors\": [\n            {\n              \"code\": \"<integer>\",\n              \"message\": \"<string>\"\n            },\n            {\n              \"code\": \"<integer>\",\n              \"message\": \"<string>\"\n            }\n          ]\n        },\n        {\n          \"field\": \"<string>\",\n          \"value\": \"<string>\",\n          \"errors\": [\n            {\n              \"code\": \"<integer>\",\n              \"message\": \"<string>\"\n            },\n            {\n              \"code\": \"<integer>\",\n              \"message\": \"<string>\"\n            }\n          ]\n        }\n      ]\n    },\n    \"spoofing\": {\n      \"fake\": \"<boolean>\"\n    },\n    \"classification\": {\n      \"doc_type\": \"<string>\"\n    },\n    \"liveness\": \"<boolean>\",\n    \"AML\": {\n      \"AML_matched\": \"<boolean>\",\n      \"data\": [\n        {\n          \"caseNo\": \"<string>\",\n          \"caseYear\": \"<integer>\",\n          \"recordDate\": \"<dateTime>\",\n          \"fullName\": \"<string>\",\n          \"idNumber\": \"<string>\",\n          \"dateOfBirth\": \"<dateTime>\"\n        },\n        {\n          \"caseNo\": \"<string>\",\n          \"caseYear\": \"<integer>\",\n          \"recordDate\": \"<dateTime>\",\n          \"fullName\": \"<string>\",\n          \"idNumber\": \"<string>\",\n          \"dateOfBirth\": \"<dateTime>\"\n        }\n      ]\n    }\n  },\n  \"data\": {\n    \"isVerificationProcessCompleted\": \"<boolean>\",\n    \"isDigitalIdentityVerified\": \"<boolean>\",\n    \"user\": {\n      \"name\": \"<string>\",\n      \"surname\": \"<string>\",\n      \"fullName\": \"<string>\",\n      \"userName\": \"<string>\",\n      \"emailAddress\": \"<string>\",\n      \"phoneNumber\": \"<string>\",\n      \"idNumber\": \"<string>\"\n    }\n  },\n  \"error_code\": \"<integer>\",\n  \"error_message\": \"<string>\"\n}"
+														}
+													]
+												}
+											]
+										}
+									],
+									"event": [
+										{
+											"listen": "prerequest",
+											"script": {
+												"type": "text/javascript",
+												"packages": {},
+												"exec": [
+													""
+												]
+											}
+										},
+										{
+											"listen": "test",
+											"script": {
+												"type": "text/javascript",
+												"packages": {},
+												"exec": [
+													""
+												]
+											}
+										}
+									]
+								},
+								{
+									"name": "liveness",
+									"item": [
+										{
+											"name": "multi",
+											"item": [
+												{
+													"name": "V1Ocr Liveness Multi Post",
+													"event": [
+														{
+															"listen": "test",
+															"script": {
+																"exec": [
+																	"pm.test(\"Assert Liveness\", function () {\r",
+																	"    var jsonData = pm.response.json();\r",
+																	"    pm.expect(jsonData.data.liveness).to.eql(null);\r",
+																	"});"
+																],
+																"type": "text/javascript",
+																"packages": {}
+															}
+														},
+														{
+															"listen": "prerequest",
+															"script": {
+																"exec": [
+																	""
+																],
+																"type": "text/javascript",
+																"packages": {}
+															}
+														}
+													],
+													"request": {
+														"auth": {
+															"type": "noauth"
+														},
+														"method": "POST",
+														"header": [],
+														"body": {
+															"mode": "raw",
+															"raw": "{\r\n    \"transaction_id\": \"{{verify_transaction_id}}\",\r\n    \"face_1\":\"{{di_face1}}\",\"face_2\":\"{{di_face2}}\",\"face_3\":\"{{di_face3}}\"\r\n}",
+															"options": {
+																"raw": {
+																	"language": "json"
+																}
+															}
+														},
+														"url": "{{baseUrl}}/api/DigitalIdentity/verify/liveness/multi"
+													},
+													"response": []
+												}
+											]
+										}
+									]
+								}
+							],
+							"description": "User login"
+						},
+						{
+							"name": "GetVerifyData",
+							"item": [
+								{
+									"name": "GetTransactionById",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										},
+										{
+											"listen": "prerequest",
+											"script": {
+												"exec": [
+													"pm.request.headers.remove(\"Authorization\");\r",
+													"pm.request.headers.add({ key: 'Authorization', value: `Bearer ${pm.collectionVariables.get(\"accessToken\")}` });"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "text/plain"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/api/Transactions/GetTransactionById?id={{verify_transaction_id}}",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"api",
+												"Transactions",
+												"GetTransactionById"
+											],
+											"query": [
+												{
+													"key": "id",
+													"value": "{{verify_transaction_id}}"
+												}
+											]
+										}
+									},
+									"response": [
+										{
+											"name": "Success",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "text/plain"
+													}
+												],
+												"url": {
+													"raw": "{{baseUrl}}/api/BusinessRequest/ApproveOrRejectRequest?IdNumber=<string>&RequestNumber=<string>&FullName=<string>&IsApproved=<boolean>&RequestFields=[object Object]&Id=<uuid>",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"BusinessRequest",
+														"ApproveOrRejectRequest"
+													],
+													"query": [
+														{
+															"key": "IdNumber",
+															"value": "<string>"
+														},
+														{
+															"key": "RequestNumber",
+															"value": "<string>"
+														},
+														{
+															"key": "FullName",
+															"value": "<string>"
+														},
+														{
+															"key": "IsApproved",
+															"value": "<boolean>"
+														},
+														{
+															"key": "RequestFields",
+															"value": "[object Object]"
+														},
+														{
+															"key": "Id",
+															"value": "<uuid>"
+														}
+													]
+												}
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"data\": \"<boolean>\",\n  \"error_code\": \"<integer>\",\n  \"error_message\": \"<string>\"\n}"
+										}
+									]
+								},
+								{
+									"name": "GetUserDigitalIdentityImages",
+									"protocolProfileBehavior": {
+										"disableBodyPruning": true
+									},
+									"request": {
+										"method": "GET",
+										"header": [],
+										"body": {
+											"mode": "urlencoded",
+											"urlencoded": [
+												{
+													"key": "emailOrPhoneNumber",
+													"value": "{{di_userEmail}}",
+													"type": "text"
+												}
+											]
+										},
+										"url": "{{baseUrl}}/api/DigitalIdentity/GetUserDigitalIdentityImages"
+									},
+									"response": []
+								},
+								{
+									"name": "GetStepImage",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{baseUrl}}/api/DigitalIdentity/GetStepImage?fileName=&transactionId=",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"api",
+												"DigitalIdentity",
+												"GetStepImage"
+											],
+											"query": [
+												{
+													"key": "fileName",
+													"value": ""
+												},
+												{
+													"key": "transactionId",
+													"value": ""
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "GetUserDigitalIdentityInfo",
+									"protocolProfileBehavior": {
+										"disableBodyPruning": true
+									},
+									"request": {
+										"method": "GET",
+										"header": [],
+										"body": {
+											"mode": "urlencoded",
+											"urlencoded": []
+										},
+										"url": "{{baseUrl}}/api/DigitalIdentity/GetUserDigitalIdentityInfo"
+									},
+									"response": []
+								}
+							],
+							"description": "Admin login"
+						},
+						{
+							"name": "CancelVerifiedDI Copy",
+							"item": [
+								{
+									"name": "forUser",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										},
+										{
+											"listen": "prerequest",
+											"script": {
+												"exec": [
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"auth": {
+											"type": "noauth"
+										},
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "text/plain"
+											}
+										],
+										"url": "{{baseUrl}}/api/DigitalIdentity/CancelVerifiedDigitalIdentity"
+									},
+									"response": [
+										{
+											"name": "Success",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "text/plain"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"idNumber\": \"<string>\",\n  \"geoLocation\": \"<string>\",\n  \"imei\": \"<string>\",\n  \"phoneNumber\": \"<string>\",\n  \"password\": \"<string>\",\n  \"email\": \"<string>\",\n  \"phoneNumberOtp\": \"<string>\",\n  \"phoneNumberOtpRequestId\": \"<string>\"\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": "{{baseUrl}}/api/DigitalIdentity/Login"
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"data\": {\n    \"hasPendingRequest\": \"<boolean>\",\n    \"isEmailConfirmationRequired\": \"<boolean>\",\n    \"isEmailConfirmed\": \"<boolean>\",\n    \"isPhoneNumberConfirmationRequired\": \"<boolean>\",\n    \"isPhoneNumberConfirmed\": \"<boolean>\",\n    \"phoneNumberOtp\": \"<string>\",\n    \"phoneNumberOtpRequestId\": \"<uuid>\",\n    \"isDigitalIdentityVerified\": \"<boolean>\",\n    \"accessToken\": \"<string>\",\n    \"encryptedAccessToken\": \"<string>\",\n    \"expireInSeconds\": \"<integer>\",\n    \"userName\": \"<string>\",\n    \"userFullName\": \"<string>\",\n    \"user\": {\n      \"name\": \"<string>\",\n      \"surname\": \"<string>\",\n      \"fullName\": \"<string>\",\n      \"userName\": \"<string>\",\n      \"emailAddress\": \"<string>\",\n      \"phoneNumber\": \"<string>\",\n      \"idNumber\": \"<string>\"\n    }\n  },\n  \"error_code\": \"<integer>\",\n  \"error_message\": \"<string>\"\n}"
+										}
+									]
+								},
+								{
+									"name": "forAdmin",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										},
+										{
+											"listen": "prerequest",
+											"script": {
+												"exec": [
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"auth": {
+											"type": "noauth"
+										},
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "text/plain"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"userId\":\"\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": "{{baseUrl}}/api/DigitalIdentity/CancelVerifiedDigitalIdentityForAdmin"
+									},
+									"response": [
+										{
+											"name": "Success",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "text/plain"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"idNumber\": \"<string>\",\n  \"geoLocation\": \"<string>\",\n  \"imei\": \"<string>\",\n  \"phoneNumber\": \"<string>\",\n  \"password\": \"<string>\",\n  \"email\": \"<string>\",\n  \"phoneNumberOtp\": \"<string>\",\n  \"phoneNumberOtpRequestId\": \"<string>\"\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": "{{baseUrl}}/api/DigitalIdentity/Login"
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"data\": {\n    \"hasPendingRequest\": \"<boolean>\",\n    \"isEmailConfirmationRequired\": \"<boolean>\",\n    \"isEmailConfirmed\": \"<boolean>\",\n    \"isPhoneNumberConfirmationRequired\": \"<boolean>\",\n    \"isPhoneNumberConfirmed\": \"<boolean>\",\n    \"phoneNumberOtp\": \"<string>\",\n    \"phoneNumberOtpRequestId\": \"<uuid>\",\n    \"isDigitalIdentityVerified\": \"<boolean>\",\n    \"accessToken\": \"<string>\",\n    \"encryptedAccessToken\": \"<string>\",\n    \"expireInSeconds\": \"<integer>\",\n    \"userName\": \"<string>\",\n    \"userFullName\": \"<string>\",\n    \"user\": {\n      \"name\": \"<string>\",\n      \"surname\": \"<string>\",\n      \"fullName\": \"<string>\",\n      \"userName\": \"<string>\",\n      \"emailAddress\": \"<string>\",\n      \"phoneNumber\": \"<string>\",\n      \"idNumber\": \"<string>\"\n    }\n  },\n  \"error_code\": \"<integer>\",\n  \"error_message\": \"<string>\"\n}"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "BusinessRequest",
+					"item": [
+						{
+							"name": "01-GetAllRequestTypes",
+							"item": [
+								{
+									"name": "Api Businessrequest Getallrequesttypes Get",
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "text/plain"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/api/BusinessRequest/GetAllRequestTypes?getSubContract=",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"api",
+												"BusinessRequest",
+												"GetAllRequestTypes"
+											],
+											"query": [
+												{
+													"key": "getSubContract",
+													"value": "",
+													"description": "optional boolean"
+												}
+											]
+										}
+									},
+									"response": [
+										{
+											"name": "Success",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "text/plain"
+													}
+												],
+												"url": "{{baseUrl}}/api/BusinessRequest/GetAllRequestTypes"
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"data\": [\n    {\n      \"id\": \"<integer>\",\n      \"name\": \"<string>\"\n    },\n    {\n      \"id\": \"<integer>\",\n      \"name\": \"<string>\"\n    }\n  ],\n  \"error_code\": \"<integer>\",\n  \"error_message\": \"<string>\"\n}"
+										}
+									]
+								}
+							],
+							"description": "User login"
+						},
+						{
+							"name": "02-GetBusinessRequestTypeTemplateFields",
+							"item": [
+								{
+									"name": "Api Businessrequest Getbusinessrequesttypetemplatefields Get",
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "text/plain"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/api/BusinessRequest/GetBusinessRequestTypeTemplateFields?requestTypeId=",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"api",
+												"BusinessRequest",
+												"GetBusinessRequestTypeTemplateFields"
+											],
+											"query": [
+												{
+													"key": "requestTypeId",
+													"value": ""
+												},
+												{
+													"key": "isLocalized",
+													"value": "",
+													"description": "return local version of contract, if enabled.",
+													"disabled": true
+												}
+											]
+										}
+									},
+									"response": [
+										{
+											"name": "Success",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "text/plain"
+													}
+												],
+												"url": {
+													"raw": "{{baseUrl}}/api/BusinessRequest/GetBusinessRequestTypeTemplateFields?requestTypeId=<integer>",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"BusinessRequest",
+														"GetBusinessRequestTypeTemplateFields"
+													],
+													"query": [
+														{
+															"key": "requestTypeId",
+															"value": "<integer>"
+														}
+													]
+												}
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"data\": {\n    \"id\": \"<integer>\",\n    \"name\": \"<string>\",\n    \"requestsFields\": [\n      {\n        \"order\": \"<integer>\",\n        \"key\": \"<string>\",\n        \"value\": \"<string>\",\n        \"tabularData\": [\n          [\n            \"<string>\",\n            \"<string>\"\n          ],\n          [\n            \"<string>\",\n            \"<string>\"\n          ]\n        ],\n        \"type\": \"<string>\",\n        \"visibleToUser\": \"<boolean>\",\n        \"defaultValue\": \"<string>\",\n        \"availableValues\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"firstRowHeader\": \"<boolean>\",\n        \"convertNumbersToArabic\": \"<boolean>\",\n        \"availableValuesItems\": [\n          {\n            \"id\": \"<integer>\",\n            \"name\": \"<string>\"\n          },\n          {\n            \"id\": \"<integer>\",\n            \"name\": \"<string>\"\n          }\n        ]\n      },\n      {\n        \"order\": \"<integer>\",\n        \"key\": \"<string>\",\n        \"value\": \"<string>\",\n        \"tabularData\": [\n          [\n            \"<string>\",\n            \"<string>\"\n          ],\n          [\n            \"<string>\",\n            \"<string>\"\n          ]\n        ],\n        \"type\": \"<string>\",\n        \"visibleToUser\": \"<boolean>\",\n        \"defaultValue\": \"<string>\",\n        \"availableValues\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"firstRowHeader\": \"<boolean>\",\n        \"convertNumbersToArabic\": \"<boolean>\",\n        \"availableValuesItems\": [\n          {\n            \"id\": \"<integer>\",\n            \"name\": \"<string>\"\n          },\n          {\n            \"id\": \"<integer>\",\n            \"name\": \"<string>\"\n          }\n        ]\n      }\n    ],\n    \"content\": \"<string>\",\n    \"signature\": \"<string>\"\n  },\n  \"error_code\": \"<integer>\",\n  \"error_message\": \"<string>\"\n}"
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "03-CheckEligibility",
+							"item": [
+								{
+									"name": "Api Businessrequest Checkeligibility Get",
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "text/plain"
+											}
+										],
+										"url": "{{baseUrl}}/api/BusinessRequest/CheckEligibility"
+									},
+									"response": [
+										{
+											"name": "Success",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "text/plain"
+													}
+												],
+												"url": "{{baseUrl}}/api/BusinessRequest/CheckEligibility"
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"data\": {\n    \"isEligible\": \"<boolean>\",\n    \"isDigitalIdentityVerified\": \"<boolean>\",\n    \"hasPendingRequest\": \"<boolean>\"\n  },\n  \"error_code\": \"<integer>\",\n  \"error_message\": \"<string>\"\n}"
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "04-Create",
+							"item": [
+								{
+									"name": "{typeId}",
+									"item": [
+										{
+											"name": "Api Businessrequest Create By Typeid Post",
+											"event": [
+												{
+													"listen": "prerequest",
+													"script": {
+														"exec": [
+															""
+														],
+														"type": "text/javascript",
+														"packages": {}
+													}
+												},
+												{
+													"listen": "test",
+													"script": {
+														"exec": [
+															"pm.test(\"Set BusinessRequestId\", function () {\r",
+															"    var jsonData = pm.response.json();\r",
+															"    pm.collectionVariables.set(\"businessRequestId\", jsonData.data.id);\r",
+															"});"
+														],
+														"type": "text/javascript",
+														"packages": {}
+													}
+												}
+											],
+											"request": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "text/plain"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n    \"geoLocation\": {\n    \"latitude\": {{geoLocation_latitude}},\n    \"longitude\": {{geoLocation_longitude}}\n  },\n    \"requestFieldsValues\": {\n        \n    }\n    // \"customerSignerIds\":[],\n    // \"MinimumRequiredSignatories\":1\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{baseUrl}}/api/BusinessRequest/Create/:typeId",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"BusinessRequest",
+														"Create",
+														":typeId"
+													],
+													"variable": [
+														{
+															"key": "typeId",
+															"value": "",
+															"description": "(Required) "
+														}
+													]
+												}
+											},
+											"response": [
+												{
+													"name": "Success",
+													"originalRequest": {
+														"method": "POST",
+														"header": [
+															{
+																"key": "Content-Type",
+																"value": "application/json"
+															},
+															{
+																"key": "Accept",
+																"value": "text/plain"
+															}
+														],
+														"body": {
+															"mode": "raw",
+															"raw": "{\n  \"non__\": \"<string>\"\n}",
+															"options": {
+																"raw": {
+																	"headerFamily": "json",
+																	"language": "json"
+																}
+															}
+														},
+														"url": {
+															"raw": "{{baseUrl}}/api/BusinessRequest/Create/:typeId",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"BusinessRequest",
+																"Create",
+																":typeId"
+															],
+															"variable": [
+																{
+																	"key": "typeId"
+																}
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "json",
+													"header": [
+														{
+															"key": "Content-Type",
+															"value": "application/json"
+														}
+													],
+													"cookie": [],
+													"body": "{\n  \"data\": {\n    \"id\": \"<uuid>\"\n  },\n  \"error_code\": \"<integer>\",\n  \"error_message\": \"<string>\"\n}"
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "05-Current",
+							"item": [
+								{
+									"name": "Api Businessrequest Current Get",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"pm.test(\"Set BusinessRequestId\", function () {\r",
+													"    var jsonData = pm.response.json();\r",
+													"    pm.collectionVariables.set(\"businessRequestId\", jsonData.data.id);\r",
+													"});\r",
+													"pm.test(\"Set BusinessRequestNumber\", function () {\r",
+													"    var jsonData = pm.response.json();\r",
+													"    pm.collectionVariables.set(\"businessRequestNumber\", jsonData.data.requestNumber);\r",
+													"});\r",
+													"\r",
+													"pm.test(\"Set BusinessRequestFields\", function () {\r",
+													"    var jsonData = pm.response.json();\r",
+													"    pm.collectionVariables.set(\"businessRequestFields\", jsonData.data.requestFields);\r",
+													"});\r",
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "text/plain"
+											}
+										],
+										"url": "{{baseUrl}}/api/BusinessRequest/Current"
+									},
+									"response": [
+										{
+											"name": "Success",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "text/plain"
+													}
+												],
+												"url": "{{baseUrl}}/api/BusinessRequest/Current"
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"data\": {\n    \"idNumber\": \"<string>\",\n    \"requestNumber\": \"<string>\",\n    \"fullName\": \"<string>\",\n    \"requeststatus\": 4,\n    \"requestStatusName\": \"<string>\",\n    \"requestFields\": [\n      {\n        \"order\": \"<integer>\",\n        \"key\": \"<string>\",\n        \"value\": \"<string>\",\n        \"tabularData\": [\n          [\n            \"<string>\",\n            \"<string>\"\n          ],\n          [\n            \"<string>\",\n            \"<string>\"\n          ]\n        ],\n        \"type\": \"<string>\",\n        \"visibleToUser\": \"<boolean>\",\n        \"defaultValue\": \"<string>\",\n        \"availableValues\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"firstRowHeader\": \"<boolean>\",\n        \"convertNumbersToArabic\": \"<boolean>\",\n        \"availableValuesItems\": [\n          {\n            \"id\": \"<integer>\",\n            \"name\": \"<string>\"\n          },\n          {\n            \"id\": \"<integer>\",\n            \"name\": \"<string>\"\n          }\n        ]\n      },\n      {\n        \"order\": \"<integer>\",\n        \"key\": \"<string>\",\n        \"value\": \"<string>\",\n        \"tabularData\": [\n          [\n            \"<string>\",\n            \"<string>\"\n          ],\n          [\n            \"<string>\",\n            \"<string>\"\n          ]\n        ],\n        \"type\": \"<string>\",\n        \"visibleToUser\": \"<boolean>\",\n        \"defaultValue\": \"<string>\",\n        \"availableValues\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"firstRowHeader\": \"<boolean>\",\n        \"convertNumbersToArabic\": \"<boolean>\",\n        \"availableValuesItems\": [\n          {\n            \"id\": \"<integer>\",\n            \"name\": \"<string>\"\n          },\n          {\n            \"id\": \"<integer>\",\n            \"name\": \"<string>\"\n          }\n        ]\n      }\n    ],\n    \"documents\": [\n      {\n        \"content\": \"<string>\",\n        \"signature\": \"<string>\",\n        \"isHtml\": \"<boolean>\"\n      },\n      {\n        \"content\": \"<string>\",\n        \"signature\": \"<string>\",\n        \"isHtml\": \"<boolean>\"\n      }\n    ],\n    \"user\": {\n      \"name\": \"<string>\",\n      \"surname\": \"<string>\",\n      \"fullName\": \"<string>\",\n      \"userName\": \"<string>\",\n      \"emailAddress\": \"<string>\",\n      \"phoneNumber\": \"<string>\",\n      \"idNumber\": \"<string>\"\n    },\n    \"contractDocument\": \"<string>\",\n    \"amount\": \"<string>\",\n    \"periodValue\": \"<string>\",\n    \"periodUnit\": \"<string>\",\n    \"installmentValue\": \"<string>\",\n    \"installmentValueNumber\": \"<string>\",\n    \"totalAmount\": \"<string>\",\n    \"totalAmountNumber\": \"<string>\",\n    \"installmentsNo\": \"<string>\",\n    \"firstInstallmentDate\": \"<string>\",\n    \"creatorUserFullName\": \"<string>\",\n    \"lastModificationTime\": \"<dateTime>\",\n    \"lastModifierUserId\": \"<long>\",\n    \"creationTime\": \"<dateTime>\",\n    \"creatorUserId\": \"<long>\",\n    \"id\": \"<uuid>\"\n  },\n  \"error_code\": \"<integer>\",\n  \"error_message\": \"<string>\"\n}"
+										}
+									]
+								},
+								{
+									"name": "Api Businessrequest CurrentList Get",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"pm.test(\"Set BusinessRequestId\", function () {\r",
+													"    var jsonData = pm.response.json();\r",
+													"    pm.collectionVariables.set(\"businessRequestId\", jsonData.data[0].id);\r",
+													"    pm.collectionVariables.set(\"businessRequestNumber\", jsonData.data[0].requestNumber);\r",
+													"    pm.collectionVariables.set(\"businessRequestFields\", JSON.stringify(jsonData.data[0].requestFields));\r",
+													"});"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "text/plain"
+											}
+										],
+										"url": "{{baseUrl}}/api/BusinessRequest/CurrentList"
+									},
+									"response": [
+										{
+											"name": "Success",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "text/plain"
+													}
+												],
+												"url": "{{baseUrl}}/api/BusinessRequest/Current"
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"data\": {\n    \"idNumber\": \"<string>\",\n    \"requestNumber\": \"<string>\",\n    \"fullName\": \"<string>\",\n    \"requeststatus\": 4,\n    \"requestStatusName\": \"<string>\",\n    \"requestFields\": [\n      {\n        \"order\": \"<integer>\",\n        \"key\": \"<string>\",\n        \"value\": \"<string>\",\n        \"tabularData\": [\n          [\n            \"<string>\",\n            \"<string>\"\n          ],\n          [\n            \"<string>\",\n            \"<string>\"\n          ]\n        ],\n        \"type\": \"<string>\",\n        \"visibleToUser\": \"<boolean>\",\n        \"defaultValue\": \"<string>\",\n        \"availableValues\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"firstRowHeader\": \"<boolean>\",\n        \"convertNumbersToArabic\": \"<boolean>\",\n        \"availableValuesItems\": [\n          {\n            \"id\": \"<integer>\",\n            \"name\": \"<string>\"\n          },\n          {\n            \"id\": \"<integer>\",\n            \"name\": \"<string>\"\n          }\n        ]\n      },\n      {\n        \"order\": \"<integer>\",\n        \"key\": \"<string>\",\n        \"value\": \"<string>\",\n        \"tabularData\": [\n          [\n            \"<string>\",\n            \"<string>\"\n          ],\n          [\n            \"<string>\",\n            \"<string>\"\n          ]\n        ],\n        \"type\": \"<string>\",\n        \"visibleToUser\": \"<boolean>\",\n        \"defaultValue\": \"<string>\",\n        \"availableValues\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"firstRowHeader\": \"<boolean>\",\n        \"convertNumbersToArabic\": \"<boolean>\",\n        \"availableValuesItems\": [\n          {\n            \"id\": \"<integer>\",\n            \"name\": \"<string>\"\n          },\n          {\n            \"id\": \"<integer>\",\n            \"name\": \"<string>\"\n          }\n        ]\n      }\n    ],\n    \"documents\": [\n      {\n        \"content\": \"<string>\",\n        \"signature\": \"<string>\",\n        \"isHtml\": \"<boolean>\"\n      },\n      {\n        \"content\": \"<string>\",\n        \"signature\": \"<string>\",\n        \"isHtml\": \"<boolean>\"\n      }\n    ],\n    \"user\": {\n      \"name\": \"<string>\",\n      \"surname\": \"<string>\",\n      \"fullName\": \"<string>\",\n      \"userName\": \"<string>\",\n      \"emailAddress\": \"<string>\",\n      \"phoneNumber\": \"<string>\",\n      \"idNumber\": \"<string>\"\n    },\n    \"contractDocument\": \"<string>\",\n    \"amount\": \"<string>\",\n    \"periodValue\": \"<string>\",\n    \"periodUnit\": \"<string>\",\n    \"installmentValue\": \"<string>\",\n    \"installmentValueNumber\": \"<string>\",\n    \"totalAmount\": \"<string>\",\n    \"totalAmountNumber\": \"<string>\",\n    \"installmentsNo\": \"<string>\",\n    \"firstInstallmentDate\": \"<string>\",\n    \"creatorUserFullName\": \"<string>\",\n    \"lastModificationTime\": \"<dateTime>\",\n    \"lastModifierUserId\": \"<long>\",\n    \"creationTime\": \"<dateTime>\",\n    \"creatorUserId\": \"<long>\",\n    \"id\": \"<uuid>\"\n  },\n  \"error_code\": \"<integer>\",\n  \"error_message\": \"<string>\"\n}"
+										}
+									]
+								},
+								{
+									"name": "Api Businessrequest CurrentListIds",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"pm.test(\"Set BusinessRequestId\", function () {\r",
+													"    var jsonData = pm.response.json();\r",
+													"    pm.collectionVariables.set(\"businessRequestId\", jsonData.data[0].id);\r",
+													"    pm.collectionVariables.set(\"businessRequestNumber\", jsonData.data[0].requestNumber);\r",
+													"    pm.collectionVariables.set(\"businessRequestFields\", JSON.stringify(jsonData.data[0].requestFields));\r",
+													"});"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "text/plain"
+											}
+										],
+										"url": "{{baseUrl}}/api/BusinessRequest/CurrentListIds"
+									},
+									"response": [
+										{
+											"name": "Success",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "text/plain"
+													}
+												],
+												"url": "{{baseUrl}}/api/BusinessRequest/Current"
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"data\": {\n    \"idNumber\": \"<string>\",\n    \"requestNumber\": \"<string>\",\n    \"fullName\": \"<string>\",\n    \"requeststatus\": 4,\n    \"requestStatusName\": \"<string>\",\n    \"requestFields\": [\n      {\n        \"order\": \"<integer>\",\n        \"key\": \"<string>\",\n        \"value\": \"<string>\",\n        \"tabularData\": [\n          [\n            \"<string>\",\n            \"<string>\"\n          ],\n          [\n            \"<string>\",\n            \"<string>\"\n          ]\n        ],\n        \"type\": \"<string>\",\n        \"visibleToUser\": \"<boolean>\",\n        \"defaultValue\": \"<string>\",\n        \"availableValues\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"firstRowHeader\": \"<boolean>\",\n        \"convertNumbersToArabic\": \"<boolean>\",\n        \"availableValuesItems\": [\n          {\n            \"id\": \"<integer>\",\n            \"name\": \"<string>\"\n          },\n          {\n            \"id\": \"<integer>\",\n            \"name\": \"<string>\"\n          }\n        ]\n      },\n      {\n        \"order\": \"<integer>\",\n        \"key\": \"<string>\",\n        \"value\": \"<string>\",\n        \"tabularData\": [\n          [\n            \"<string>\",\n            \"<string>\"\n          ],\n          [\n            \"<string>\",\n            \"<string>\"\n          ]\n        ],\n        \"type\": \"<string>\",\n        \"visibleToUser\": \"<boolean>\",\n        \"defaultValue\": \"<string>\",\n        \"availableValues\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"firstRowHeader\": \"<boolean>\",\n        \"convertNumbersToArabic\": \"<boolean>\",\n        \"availableValuesItems\": [\n          {\n            \"id\": \"<integer>\",\n            \"name\": \"<string>\"\n          },\n          {\n            \"id\": \"<integer>\",\n            \"name\": \"<string>\"\n          }\n        ]\n      }\n    ],\n    \"documents\": [\n      {\n        \"content\": \"<string>\",\n        \"signature\": \"<string>\",\n        \"isHtml\": \"<boolean>\"\n      },\n      {\n        \"content\": \"<string>\",\n        \"signature\": \"<string>\",\n        \"isHtml\": \"<boolean>\"\n      }\n    ],\n    \"user\": {\n      \"name\": \"<string>\",\n      \"surname\": \"<string>\",\n      \"fullName\": \"<string>\",\n      \"userName\": \"<string>\",\n      \"emailAddress\": \"<string>\",\n      \"phoneNumber\": \"<string>\",\n      \"idNumber\": \"<string>\"\n    },\n    \"contractDocument\": \"<string>\",\n    \"amount\": \"<string>\",\n    \"periodValue\": \"<string>\",\n    \"periodUnit\": \"<string>\",\n    \"installmentValue\": \"<string>\",\n    \"installmentValueNumber\": \"<string>\",\n    \"totalAmount\": \"<string>\",\n    \"totalAmountNumber\": \"<string>\",\n    \"installmentsNo\": \"<string>\",\n    \"firstInstallmentDate\": \"<string>\",\n    \"creatorUserFullName\": \"<string>\",\n    \"lastModificationTime\": \"<dateTime>\",\n    \"lastModifierUserId\": \"<long>\",\n    \"creationTime\": \"<dateTime>\",\n    \"creatorUserId\": \"<long>\",\n    \"id\": \"<uuid>\"\n  },\n  \"error_code\": \"<integer>\",\n  \"error_message\": \"<string>\"\n}"
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "06-ApproveOrRejectRequest",
+							"item": [
+								{
+									"name": "ApproveOrRejectRequestApi",
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"isApproved\": true,\r\n    \"requestFields\": [\r\n        \r\n    ],\r\n    \"id\": \"{{businessRequestId}}\"\r\n    // ,\"skipPayment\":\"true\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": "{{baseUrl}}/api/BusinessRequest/ApproveOrRejectRequestApi"
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "07-Activate",
+							"item": [
+								{
+									"name": "Step 1 - Request Activate OTP",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"pm.test(\"Set OtpRequestId\", function () {\r",
+													"    var jsonData = pm.response.json();\r",
+													"    pm.collectionVariables.set(\"activateOtpRequestId\", jsonData.data.otpRequestId);\r",
+													"});"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										},
+										{
+											"listen": "prerequest",
+											"script": {
+												"exec": [
+													"function uuidv4() {\r",
+													"    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'\r",
+													"    .replace(/[xy]/g, function (c) {\r",
+													"        const r = Math.random() * 16 | 0, \r",
+													"            v = c == 'x' ? r : (r & 0x3 | 0x8);\r",
+													"        return v.toString(16);\r",
+													"    });\r",
+													"}\r",
+													"pm.collectionVariables.set(\"activateTransactionId\", uuidv4());"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "text/plain"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"geoLocation\": {\n    \"latitude\": {{geoLocation_latitude}},\n    \"longitude\": {{geoLocation_longitude}}\n  },\n  \"userDeviceUtcTime\": \"{{$isoTimestamp}}\",\n  \"requestId\": \"{{businessRequestId}}\",\n  \"transactionId\": \"{{activateTransactionId}}\"\n}",
+											"options": {
+												"raw": {
+													"headerFamily": "json",
+													"language": "json"
+												}
+											}
+										},
+										"url": "{{baseUrl}}/api/BusinessRequest/CustomerSign/StepRequestOtp"
+									},
+									"response": [
+										{
+											"name": "Success",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "text/plain"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"requestId\": \"<uuid>\"\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": "{{baseUrl}}/api/BusinessRequest/Activate"
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"data\": {\n    \"requestId\": \"<uuid>\",\n    \"isActive\": \"<boolean>\"\n  },\n  \"error_code\": \"<integer>\",\n  \"error_message\": \"<string>\"\n}"
+										}
+									]
+								},
+								{
+									"name": "Step 2(if needed) - Step Re Validate Liveness",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"pm.test(\"Set OtpRequestId\", function () {\r",
+													"    var jsonData = pm.response.json();\r",
+													"    pm.collectionVariables.set(\"activateOtpRequestId\", jsonData.data.otpRequestId);\r",
+													"});"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "text/plain"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"geoLocation\": {\n    \"latitude\": {{geoLocation_latitude}},\n    \"longitude\": {{geoLocation_longitude}}\n  },\n  \"userDeviceUtcTime\": \"{{$isoTimestamp}}\",\n  \"requestId\": \"{{businessRequestId}}\", \n  \"transactionId\": \"{{activateTransactionId}}\", \n  \"scanTransaction\": {\n    \"image\": \"{{di_face2}}\"\n  }\n}",
+											"options": {
+												"raw": {
+													"headerFamily": "json",
+													"language": "json"
+												}
+											}
+										},
+										"url": "{{baseUrl}}/api/BusinessRequest/CustomerSign/StepReValidateLiveness"
+									},
+									"response": [
+										{
+											"name": "Success",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "text/plain"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"requestId\": \"<uuid>\"\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": "{{baseUrl}}/api/BusinessRequest/Activate"
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"data\": {\n    \"requestId\": \"<uuid>\",\n    \"isActive\": \"<boolean>\"\n  },\n  \"error_code\": \"<integer>\",\n  \"error_message\": \"<string>\"\n}"
+										}
+									]
+								},
+								{
+									"name": "Step 3 - Validate The OTP",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										},
+										{
+											"listen": "prerequest",
+											"script": {
+												"exec": [
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "text/plain"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"geoLocation\": {\n    \"latitude\": {{geoLocation_latitude}},\n    \"longitude\": {{geoLocation_longitude}}\n  },\n  \"userDeviceUtcTime\": \"{{$isoTimestamp}}\",\n  \"requestId\": \"{{businessRequestId}}\", \n  \"transactionId\": \"{{activateTransactionId}}\", \n  \"otpRequestId\": \"{{activateOtpRequestId}}\", \n  \"otpCode\": \"\"\n}",
+											"options": {
+												"raw": {
+													"headerFamily": "json",
+													"language": "json"
+												}
+											}
+										},
+										"url": "{{baseUrl}}/api/BusinessRequest/CustomerSign/StepValidateOtp"
+									},
+									"response": [
+										{
+											"name": "Success",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "text/plain"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"requestId\": \"<uuid>\"\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": "{{baseUrl}}/api/BusinessRequest/Activate"
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"data\": {\n    \"requestId\": \"<uuid>\",\n    \"isActive\": \"<boolean>\"\n  },\n  \"error_code\": \"<integer>\",\n  \"error_message\": \"<string>\"\n}"
+										}
+									]
+								},
+								{
+									"name": "Step 4 - Validate Payment & Activate Contract",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "text/plain"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"geoLocation\": {\n    \"latitude\": {{geoLocation_latitude}},\n    \"longitude\": {{geoLocation_longitude}}\n  },\n  \"userDeviceUtcTime\": \"{{$isoTimestamp}}\",\n  \"requestId\": \"{{businessRequestId}}\", \n  \"transactionId\": \"{{activateTransactionId}}\"\n}",
+											"options": {
+												"raw": {
+													"headerFamily": "json",
+													"language": "json"
+												}
+											}
+										},
+										"url": "{{baseUrl}}/api/BusinessRequest/CustomerSign/StepValidatePayment"
+									},
+									"response": [
+										{
+											"name": "Success",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "text/plain"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"requestId\": \"<uuid>\"\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": "{{baseUrl}}/api/BusinessRequest/Activate"
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"data\": {\n    \"requestId\": \"<uuid>\",\n    \"isActive\": \"<boolean>\"\n  },\n  \"error_code\": \"<integer>\",\n  \"error_message\": \"<string>\"\n}"
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "08-AutoSign",
+							"item": [
+								{
+									"name": "GetCustomerSignedRequestIds",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": "{{baseUrl}}/api/BusinessRequest/GetCustomerSignedRequestIds"
+									},
+									"response": []
+								},
+								{
+									"name": "SignContractUsingSigningServer",
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"id\" : \"\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": "{{baseUrl}}/api/BusinessRequest/SignContractUsingSigningServer"
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "09- contract",
+							"item": [
+								{
+									"name": "Admin.GetContractToPdf",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{baseUrl}}/api/BusinessRequest/GetContractToPdf?Id={{businessRequestId}}",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"api",
+												"BusinessRequest",
+												"GetContractToPdf"
+											],
+											"query": [
+												{
+													"key": "Id",
+													"value": "{{businessRequestId}}"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Customer.GetContractToPdf",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{baseUrl}}/api/BusinessRequest/GetCustomerContractToPdf?Id={{businessRequestId}}",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"api",
+												"BusinessRequest",
+												"GetCustomerContractToPdf"
+											],
+											"query": [
+												{
+													"key": "Id",
+													"value": "{{businessRequestId}}"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "GetContractHtml",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{baseUrl}}/api/BusinessRequest/GetContractHtml?contractId={{businessRequestId}}",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"api",
+												"BusinessRequest",
+												"GetContractHtml"
+											],
+											"query": [
+												{
+													"key": "contractId",
+													"value": "{{businessRequestId}}"
+												}
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "10-GetBusinessRequestById",
+							"item": [
+								{
+									"name": "GetBusinessRequestById",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{baseUrl}}/api/BusinessRequest/GetBusinessRequestById?Id={{businessRequestId}}",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"api",
+												"BusinessRequest",
+												"GetBusinessRequestById"
+											],
+											"query": [
+												{
+													"key": "Id",
+													"value": "{{businessRequestId}}"
+												}
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					"pm.request.headers.add({ key: 'Authorization', value: `Bearer ${pm.collectionVariables.get(\"accessToken\")}` });",
+					"pm.request.headers.add({ key: 'ApiKey', value: pm.collectionVariables.get(\"apiKey\") });",
+					"// pm.request.headers.add({ key: 'TenancyName', value: pm.collectionVariables.get(\"tenancyName\") });"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "{{baseUrl}}"
+		},
+		{
+			"key": "apiKey",
+			"value": "{{apiKey}}"
+		},
+		{
+			"key": "tenancyName",
+			"value": "{{tenancyName}}"
+		},
+		{
+			"key": "geoLocation_latitude",
+			"value": "{{geoLocation_latitude}}"
+		},
+		{
+			"key": "geoLocation_longitude",
+			"value": "{{geoLocation_longitude}}"
+		},
+		{
+			"key": "device_imei",
+			"value": "{{device_imei}}"
+		},
+		{
+			"key": "di_userPhoneNumber",
+			"value": "{{di_userPhoneNumber}}"
+		},
+		{
+			"key": "di_userEmail",
+			"value": "{{di_userEmail}}"
+		},
+		{
+			"key": "di_userPassword",
+			"value": "{{di_userPassword}}"
+		},
+		{
+			"key": "login_phoneNumberOtpRequestId",
+			"value": ""
+		},
+		{
+			"key": "reg_phoneNumberOtpRequestId",
+			"value": ""
+		},
+		{
+			"key": "reg_transaction_id",
+			"value": ""
+		},
+		{
+			"key": "reg_emailOtpRequestId",
+			"value": ""
+		},
+		{
+			"key": "verify_transaction_id",
+			"value": ""
+		},
+		{
+			"key": "fog_emailOtpRequestId",
+			"value": ""
+		},
+		{
+			"key": "fog_phoneOtpRequestId",
+			"value": ""
+		},
+		{
+			"key": "fog_userId",
+			"value": ""
+		},
+		{
+			"key": "fog_passwordResetCode",
+			"value": ""
+		},
+		{
+			"key": "businessRequestId",
+			"value": ""
+		},
+		{
+			"key": "businessRequestNumber",
+			"value": ""
+		},
+		{
+			"key": "businessRequestFields",
+			"value": ""
+		},
+		{
+			"key": "activateTransactionId",
+			"value": ""
+		},
+		{
+			"key": "refreshToken",
+			"value": ""
+		},
+		{
+			"key": "activateOtpRequestId",
+			"value": ""
+		},
+		{
+			"key": "updateEmailOtpRequestId",
+			"value": ""
+		},
+		{
+			"key": "fog_transactionId",
+			"value": ""
+		},
+		{
+			"key": "resetPass_emailOtpRequestId",
+			"value": ""
+		},
+		{
+			"key": "resetPass_emailOrPhoneNumber",
+			"value": ""
+		},
+		{
+			"key": "resetPass_phoneOtpRequestId",
+			"value": ""
+		},
+		{
+			"key": "resetPass_userId",
+			"value": ""
+		},
+		{
+			"key": "resetPass_passwordResetCode",
+			"value": ""
+		},
+		{
+			"key": "emailOtpRequestId",
+			"value": ""
+		},
+		{
+			"key": "transactionId",
+			"value": ""
+		},
+		{
+			"key": "phoneNumberOtpRequestId",
+			"value": ""
+		},
+		{
+			"key": "accessToken",
+			"value": ""
+		}
+	]
+}
